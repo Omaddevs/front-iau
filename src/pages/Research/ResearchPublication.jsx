@@ -17,14 +17,16 @@ export default function ResearchPublication() {
           {
                year: "2026",
                items: [
+                    { text: "Primov A. et al. (2026). Measuring Innovation Adoption on Horticultural Farms: An Innovation Index and Its Determinants in the Tashkent and Fergana Regions of Uzbekistan.", link: "https://doi.org/10.3390/economies14110542" },
+                    { text: "Asamov R. et al. (2026). Regional Wage Divergence and Agricultural Employment Structure in Uzbekistan: Evidence from a 2017–2024 Territorial Panel.", link: "https://doi.org/10.59543/jidmis.v3.2205" },
+                    { text: "Asamov R. et al. (2026). Management strategies for climate adaptation in sustainable agriculture and food security.", link: "https://doi.org/10.5281/zenodo.12426510" },
+                    { text: "Asamov R. et al. (2026). The effectiveness of the management of state agricultural institutions in the context of global integration.", link: "https://doi.org/10.5281/zenodo.12426784" },
+                    { text: "Primov A. (2026). Assessing the impact of information and communication technologies and climate change interactions on vegetable production: evidence from Central Asia.", link: "https://doi.org/10.1007/s10668-026-07899-w" },
                     { text: "Egamberdiev B. et al. (2026). Consequences of increased farm resilience on food security in Tajikistan. Food Security.", link: "https://doi.org/10.1007/s12571-026-01668-3" },
                     { text: "Alimov J. et al. (2026). Shifting drivers of holocene fire regimes in Uzbekistan: From natural factors to anthropogenic impact.", link: "https://doi.org/10.1016/j.ancene.2026.100531" },
                     { text: "Alimov J. et al. (2026). BrGDGT-based palaeothermometer in drylands: the necessity to constrain aridity and salinity as confounding factors to ensure the robustness of calibrations.", link: "https://doi.org/10.5194/bg-23-1013-2026" },
                     { text: "Alimov J. et al. (2026). Mid-Holocene wet optimum and Early-Late Holocene arid phases shaped steppe-forest vegetation and human societies of Uzbekistan: Multi-proxy evidence from Lake Fazilman.", link: "https://doi.org/10.1016/j.catena.2025.109759" },
-                    { text: "Primov A. (2026). Assessing the current state of food security in Uzbekistan: trends, challenges, and policy implications. Working paper.", link: "https://hdl.handle.net/10419/334548" },
-                    { text: "Asamov R. et al. (2026). Management strategies for climate adaptation in sustainable agriculture and food security.", link: "https://doi.org/10.5281/zenodo.12426510" },
-                    { text: "Asamov R. et al. (2026). The effectiveness of the management of state agricultural institutions in the context of global integration.", link: "https://doi.org/10.5281/zenodo.12426784" },
-                    { text: "Primov A. (2026). Assessing the impact of information and communication technologies and climate change interactions on vegetable production: evidence from Central Asia.", link: "https://doi.org/10.1007/s10668-026-07899-w" }
+                    { text: "Primov A. (2026). Assessing the current state of food security in Uzbekistan: trends, challenges, and policy implications. Working paper.", link: "https://hdl.handle.net/10419/334548" }
                ]
           },
           {
@@ -57,7 +59,7 @@ export default function ResearchPublication() {
                     { text: "Sergei Ya. and Muzaffarova D (2025). Cross-Border Issues and Cooperation in Central Asia: Investment and Development Opportunities. Global Neighbours Insights.", link: "https://cdn.sanity.io/files/vl0713zo/production/3bc32660d92a730d0bf906eecd15bbbaf673ccdf.pdf" },
                     { text: "DJuraeva M. et al. (2025) To specialize or not to specialize? A technical efficiency analysis in three transition economies. European Review of Agricultural Economics.", link: "https://hdl.handle.net/10419/337412" },
                     { text: "Primov A. et al. (2025). Crop diversification and its effect on farm income: evidence from a farm survey in Uzbekistan. Journal of Social and Economic Development.", link: "https://link.springer.com/article/10.1007/s40847-025-00488-z" },
-                    { text: "Asrorov A. et al. (2025). Salicylic acid in cotton plant resistance to biotic factors. Plant Breeding and Biotechnology.", link: "https://doi.org/10.9787/PBB.2025.13.265" }
+                    { text: "Asrorov A. et al. (2025). Salicylic acid in cotton plant resistance to biotic and abiotic factors. Plant Breeding and Biotechnology.", link: "https://doi.org/10.9787/PBB.2025.13.265" }
                ]
           },
           {
@@ -75,7 +77,7 @@ export default function ResearchPublication() {
           {
                year: "2023",
                items: [
-                    { text: "Neil R. et al. (2023). Metabolomics reveals the response of hydroprimed maize to mitigate the impact of soil salinization. Front. Plant Sci.", link: "https://doi:10.3389/fpls.2023.1109460" },
+                    { text: "Neil R. et al. (2023). Metabolomics reveals the response of hydroprimed maize to mitigate the impact of soil salinization. Front. Plant Sci.", link: "https://doi.org/10.3389/fpls.2023.1109460" },
                     { text: "Neil R. et al. (2023). Improving farming practice through localized land tenure reform: a study of the 'Three Rights Separation Reform' implemented in a Shanghai suburb, China. Geografi sk Tidsskrift-Danish Journal of Geography.", link: "https://doi.org/10.1080/00167223.2023.2213741" },
                     { text: "Primov A. et al. (2023). Crop Diversification in the Aral Sea Region: Long-Term Situation Analysis. Sustainability.", link: "https://doi.org/10.3390/su151310221" },
                     { text: "Egamberdieva D. et al. (2023). Bacterial Bioprotectants: Biocontrol Traits and Induced Resistance to Phytopathogens. Microbiol. Res.", link: "https://doi.org/10.3390/microbiolres14020049" }

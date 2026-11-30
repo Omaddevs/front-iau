@@ -394,7 +394,7 @@
 }
 
 .rp-accordion-item.open .rp-accordion-body {
-     max-height: 2000px;
+     max-height: none;
 }
 
 .rp-accordion-item.open .rp-accordion-header {
