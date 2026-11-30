@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./AcademicCalendar.css";
 import "./IauClubs.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const CLUBS = [
   { name: "Agro Innovation Club", category: "Academic",       members: 82,  nextEvent: "May 30, 14:00", desc: "Research talks and practical innovation labs focused on smart agriculture." },
@@ -55,9 +55,6 @@ export default function IauClubs() {
   return (
     <div className="academic-calendar-page">
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <h1>{t("clubs.pageTitle")}</h1>
@@ -138,6 +135,7 @@ export default function IauClubs() {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

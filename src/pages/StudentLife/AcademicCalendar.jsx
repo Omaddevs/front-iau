@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./AcademicCalendar.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 export default function AcademicCalendar() {
   const [activeTab, setActiveTab] = useState("undergraduate");
@@ -29,9 +29,6 @@ export default function AcademicCalendar() {
     <div className="academic-calendar-page">
       {/* Hero header */}
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <h1>{t("studentLife.heroAcademicCalendar")}</h1>
@@ -98,6 +95,7 @@ export default function AcademicCalendar() {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

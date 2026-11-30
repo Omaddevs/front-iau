@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { IoLocationOutline, IoCalendarOutline, IoTimeOutline } from "react-icons/io5";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { fetchUpcomingEvents, fetchPreviousEvents } from "../../api/eventsApi";
 import "./AllEvents.css";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -39,9 +38,6 @@ export default function AllEvents() {
 
       {/* ── HERO ── */}
       <section className="aev-hero">
-        <video className="aev-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="aev-hero-overlay" />
         <div className="aev-hero-content">
           <h1>{t("eventsPage.heroTitle")}</h1>

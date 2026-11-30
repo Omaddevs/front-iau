@@ -1,42 +1,72 @@
-/* IAU brand palette (university-approved)
-   Dark Spring Green #1D5E3D | Blue Yonder #416EA5 | Ocean Green #56B67D | Rajah #FFDF58 */
+/* ═══════════════════════════════════════════════════════════════
+   Admissions inner pages — shared layout
+   Layout: photo/video hero with left-aligned breadcrumb + title,
+   content column + sidebar (section nav card + "questions" card).
+   IAU brand: Blue #4a7ec7 → Teal #1eb894 (same gradient as "Apply Now"),
+   deep navy #0b2440 for dark surfaces.
+   ═══════════════════════════════════════════════════════════════ */
+
 .admissions-page {
      --iau-dark-green: #1d5e3d;
      --iau-blue-yonder: #416ea5;
      --iau-ocean-green: #56b67d;
      --iau-rajah: #ffdf58;
-     background-color: #f7f9fc;
+
+     --adm-blue: #3f74c0;
+     --adm-teal: #1eb894;
+     --adm-grad: linear-gradient(135deg, #4a7ec7 0%, #1eb894 100%);
+     --adm-navy: #0b2440;
+     --adm-ink: #13233a;
+     --adm-text: #4a5a70;
+     --adm-muted: #7a889b;
+     --adm-line: #e4eaf2;
+     --adm-soft: #eef4fb;
+     --adm-bg: #f3f6fa;
+     --adm-radius: 16px;
+     --adm-shadow: 0 1px 2px rgba(16, 36, 64, 0.04), 0 8px 24px rgba(16, 36, 64, 0.06);
+     --adm-shadow-hover: 0 2px 4px rgba(16, 36, 64, 0.05), 0 18px 40px rgba(16, 36, 64, 0.12);
+     --adm-max: 1320px;
+
+     background-color: var(--adm-bg);
      min-height: 100vh;
-     padding-bottom: 80px;
-     background-image: url('../../images/stamps_pattern.png');
-     background-repeat: no-repeat;
-     background-position: center;
-     background-attachment: fixed;
+     padding-bottom: 96px;
 }
 
-/* HERO SECTION */
+/* The project has no global border-box; without it width:100% + padding
+   overflows the viewport on mobile. */
+.admissions-hero-content,
+.admissions-container,
+.admissions-sidebar,
+.tab-content-box,
+.applications-box,
+.module-card,
+.adm-contact-card,
+.adm-contact-btn {
+     box-sizing: border-box;
+}
+
+/* ─── HERO ─────────────────────────────────────────────────────── */
 .admissions-hero {
      position: relative;
-     height: 250px;
+     height: 220px;
      width: 100%;
      display: flex;
      align-items: center;
-     justify-content: center;
-     margin-top: 80px;
      overflow: hidden;
+     background: #1c2f4d;
 }
 
-/* Soft brand wash — Blue Yonder only for readable white text */
+/* Even blue-grey tint over the campus photo (building stays visible),
+   slightly deeper on the left so the title reads well. */
 .admissions-hero::after {
      content: "";
      position: absolute;
      inset: 0;
-     background: linear-gradient(
-          160deg,
-          rgba(65, 110, 165, 0.48) 0%,
-          rgba(65, 110, 165, 0.62) 45%,
-          rgba(65, 110, 165, 0.78) 100%
-     );
+     background:
+          linear-gradient(90deg,
+               rgba(14, 30, 58, 0.35) 0%,
+               rgba(14, 30, 58, 0) 60%),
+          rgba(22, 40, 72, 0.62);
      z-index: 2;
      pointer-events: none;
 }
@@ -49,141 +79,237 @@
      width: 100%;
      height: 100%;
      object-fit: cover;
-     object-position: center center;
+     /* campus-hero.webp is pre-cropped below the flags; frame the windows */
+     object-position: center 20%;
      z-index: 1;
 }
 
-.hero-overlay {
+/* Scoped to .admissions-hero: an unscoped .hero-overlay here leaked into the
+   home page hero (Header.css) after visiting any Admissions page and wiped
+   its dark filter, because this lazy-loaded CSS stays in the document. */
+.admissions-hero .hero-overlay {
      position: absolute;
-     top: 0;
-     left: 0;
-     width: 100%;
-     height: 100%;
+     inset: 0;
      background: transparent;
      z-index: 2;
 }
 
 .admissions-hero-content {
      position: relative;
-     z-index: 3;
-     color: white;
-     text-align: center;
-     padding: 0 20px;
+     z-index: 4;
+     color: #fff;
+     text-align: left;
      width: 100%;
+     max-width: var(--adm-max);
+     margin: 0 auto;
+     padding: 0 40px;
+     animation: admHeroIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.breadcrumb,
-.breadcrumbs {
-     font-size: 14px;
-     margin-bottom: 14px;
+@keyframes admHeroIn {
+     from {
+          opacity: 0;
+          transform: translateY(14px);
+     }
+
+     to {
+          opacity: 1;
+          transform: none;
+     }
+}
+
+.admissions-hero-content h1 {
+     font-size: 40px;
+     line-height: 1.12;
+     font-weight: 700;
+     letter-spacing: -0.01em;
+     margin: 0;
+     max-width: 900px;
+     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Breadcrumbs */
+.admissions-hero .breadcrumb,
+.admissions-hero .breadcrumbs {
+     font-size: 15px;
+     margin-bottom: 18px;
      display: flex;
      align-items: center;
-     justify-content: center;
+     justify-content: flex-start;
      flex-wrap: wrap;
-     gap: 8px;
-     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+     gap: 10px;
+     color: rgba(255, 255, 255, 0.82);
 }
 
-.breadcrumb a,
-.breadcrumbs a {
-     color: #ffffff;
+.admissions-hero .breadcrumb a,
+.admissions-hero .breadcrumbs a {
+     display: inline-flex;
+     align-items: center;
+     color: rgba(255, 255, 255, 0.9);
      text-decoration: none;
      transition: color 0.2s;
 }
 
-.breadcrumb a:hover,
-.breadcrumbs a:hover {
-     color: var(--iau-rajah, #ffdf58);
+.admissions-hero .breadcrumb a:hover,
+.admissions-hero .breadcrumbs a:hover {
+     color: #fff;
      text-decoration: underline;
+     text-underline-offset: 3px;
 }
 
-.breadcrumb span,
-.breadcrumbs span,
-.breadcrumbs .separator {
-     color: rgba(255, 255, 255, 0.75);
+.admissions-hero .breadcrumbs .bc-home svg {
+     width: 18px;
+     height: 18px;
 }
 
-.breadcrumb .current,
-.breadcrumbs .current {
-     color: #ffffff;
+.admissions-hero .breadcrumb span,
+.admissions-hero .breadcrumbs span,
+.admissions-hero .breadcrumbs .separator {
+     display: inline-flex;
+     align-items: center;
+     color: rgba(255, 255, 255, 0.6);
+}
+
+.admissions-hero .breadcrumbs .separator svg {
+     width: 14px;
+     height: 14px;
+}
+
+.admissions-hero .breadcrumb .current,
+.admissions-hero .breadcrumbs .current {
+     color: #fff;
      font-weight: 600;
 }
 
-.admissions-hero-content h1 {
-     font-size: 42px;
-     font-weight: 700;
-     margin: 0;
-     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-}
-
-/* MAIN CONTAINER (Left & Right) */
+/* ─── LAYOUT ───────────────────────────────────────────────────── */
 .admissions-container {
-     width: min(1920px, 100%);
-     margin: 40px auto 0;
+     width: 100%;
+     max-width: var(--adm-max);
+     margin: 48px auto 0;
      padding: 0 40px;
      display: flex;
-     gap: 30px;
+     align-items: flex-start;
+     gap: 32px;
      position: relative;
      z-index: 10;
 }
 
-/* LEFT CONTENT TABS */
 .admissions-main {
      flex: 1;
+     min-width: 0;
      display: flex;
      flex-direction: column;
-     gap: 20px;
+     gap: 22px;
 }
 
+/* ─── TABS → filter chips ──────────────────────────────────────── */
 .tabs-container {
-     background: #edf2f7;
-     border-radius: 8px;
-     padding: 5px;
+     background: transparent;
+     padding: 0;
 }
 
 .tabs-list {
      display: flex;
+     flex-wrap: wrap;
+     gap: 10px;
 }
 
 .tab-btn {
-     flex: 1;
-     padding: 12px 20px;
-     border: none;
-     background: transparent;
-     color: #4a5568;
-     font-size: 16px;
-     font-weight: 500;
+     flex: 0 0 auto;
+     padding: 11px 22px;
+     border: 1px solid var(--adm-line);
+     background: #fff;
+     color: var(--adm-ink);
+     font-size: 15px;
+     font-weight: 600;
      cursor: pointer;
-     border-radius: 6px;
-     transition: all 0.2s;
-     text-align: left;
+     border-radius: 999px;
+     transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+     text-align: center;
+     box-shadow: 0 1px 2px rgba(16, 36, 64, 0.04);
+}
+
+.tab-btn:hover {
+     border-color: #c9d7ea;
+     color: var(--adm-blue);
+     transform: translateY(-1px);
 }
 
 .tab-btn.active {
-     background: white;
-     color: #1a202c;
-     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+     background: var(--adm-grad);
+     border-color: transparent;
+     color: #fff;
+     box-shadow: 0 8px 20px rgba(42, 140, 170, 0.28);
 }
 
+/* ─── CONTENT CARD ─────────────────────────────────────────────── */
 .tab-content-box {
-     background: white;
-     border-radius: 8px;
-     padding: 40px;
-     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+     position: relative;
+     background: #fff;
+     border: 1px solid var(--adm-line);
+     border-radius: var(--adm-radius);
+     padding: 40px 40px 40px 44px;
+     box-shadow: var(--adm-shadow);
+     overflow: hidden;
+}
+
+/* Left accent edge */
+.tab-content-box::before {
+     content: "";
+     position: absolute;
+     left: 0;
+     top: 0;
+     bottom: 0;
+     width: 4px;
+     background: var(--adm-grad);
 }
 
 .content-pane h2 {
-     font-size: 24px;
-     font-weight: 600;
-     color: #1a202c;
-     margin-bottom: 20px;
+     position: relative;
+     font-size: 26px;
+     font-weight: 700;
+     color: var(--adm-ink);
+     margin: 0 0 24px;
+     padding-bottom: 14px;
+}
+
+.content-pane h2::after {
+     content: "";
+     position: absolute;
+     left: 0;
+     bottom: 0;
+     width: 48px;
+     height: 3px;
+     border-radius: 3px;
+     background: var(--adm-grad);
+}
+
+.content-pane h3 {
+     font-size: 19px;
+     font-weight: 700;
+     color: var(--adm-ink);
+     margin: 28px 0 12px;
+}
+
+.content-pane p,
+.content-pane li {
+     font-size: 16px;
+     line-height: 1.75;
+     color: var(--adm-text);
 }
 
 .content-pane p {
-     font-size: 15px;
-     line-height: 1.7;
-     color: #4a5568;
-     margin-bottom: 15px;
+     margin: 0 0 14px;
+}
+
+.content-pane ul,
+.content-pane ol {
+     padding-left: 20px;
+     margin: 0 0 16px;
+}
+
+.content-pane a {
+     color: var(--adm-blue);
 }
 
 .fade-in {
@@ -193,7 +319,7 @@
 @keyframes fadeIn {
      from {
           opacity: 0;
-          transform: translateY(5px);
+          transform: translateY(6px);
      }
 
      to {
@@ -202,69 +328,92 @@
      }
 }
 
-/* APPLICATIONS BOX */
+/* ─── APPLICATIONS CTA BANNER ──────────────────────────────────── */
 .applications-box {
-     background: white;
-     border-radius: 8px;
-     padding: 30px 40px;
-     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-     margin-top: 10px;
+     position: relative;
+     overflow: hidden;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 24px;
+     flex-wrap: wrap;
+     background:
+          radial-gradient(circle at 100% 0%, rgba(30, 184, 148, 0.45) 0%, rgba(30, 184, 148, 0) 55%),
+          radial-gradient(circle at 0% 100%, rgba(74, 126, 199, 0.55) 0%, rgba(74, 126, 199, 0) 60%),
+          var(--adm-navy);
+     border-radius: var(--adm-radius);
+     padding: 32px 40px;
+     box-shadow: var(--adm-shadow);
 }
 
 .applications-box h3 {
-     font-size: 20px;
-     color: #1a202c;
-     margin-bottom: 15px;
+     position: relative;
+     font-size: 22px;
+     line-height: 1.35;
+     font-weight: 700;
+     color: #fff;
+     margin: 0;
+     max-width: 560px;
 }
 
 .apply-btn {
-     background: #416ea5;
-     color: white;
+     position: relative;
+     background: #fff;
+     color: var(--adm-navy);
      border: none;
-     padding: 12px 24px;
-     border-radius: 8px;
+     padding: 14px 26px;
+     border-radius: 12px;
      font-size: 16px;
+     font-weight: 700;
      cursor: pointer;
-     transition: filter 0.2s, transform 0.2s;
+     white-space: nowrap;
+     transition: transform 0.2s, box-shadow 0.2s;
+     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .apply-btn:hover {
-     filter: brightness(1.08);
-     transform: translateY(-1px);
+     transform: translateY(-2px);
+     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
-/* RIGHT SIDEBAR */
+/* ─── SIDEBAR ──────────────────────────────────────────────────── */
 .admissions-sidebar {
-     width: 300px;
+     width: 320px;
      flex-shrink: 0;
+     display: flex;
+     flex-direction: column;
+     gap: 20px;
 }
 
 .sidebar-box {
-     background: white;
-     border-radius: 8px;
-     padding: 24px;
-     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+     background: #fff;
+     border: 1px solid var(--adm-line);
+     border-radius: var(--adm-radius);
+     padding: 0;
+     overflow: hidden;
+     box-shadow: var(--adm-shadow);
 }
 
 .sidebar-box h3 {
+     margin: 0;
+     padding: 18px 22px;
      font-size: 18px;
      font-weight: 700;
-     color: #1a202c;
-     margin-bottom: 20px;
-     padding-bottom: 10px;
-     border-bottom: 1px solid #edf2f7;
+     color: #fff;
+     background: var(--adm-grad);
+     border: none;
 }
 
 .sidebar-links {
      list-style: none;
-     padding: 0;
+     padding: 6px 0;
      margin: 0;
      display: flex;
      flex-direction: column;
 }
 
 .sidebar-links li {
-     border-bottom: 1px solid #edf2f7;
+     border-bottom: 1px solid var(--adm-line);
 }
 
 .sidebar-links li:last-child {
@@ -272,37 +421,61 @@
 }
 
 .sidebar-links a {
-     display: block;
-     padding: 14px 0;
-     color: #4a5568;
+     position: relative;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 10px;
+     padding: 14px 22px;
+     color: var(--adm-ink);
      text-decoration: none;
      font-size: 15px;
-     transition: color 0.2s;
-     position: relative;
+     line-height: 1.4;
+     transition: background 0.2s, color 0.2s, padding 0.2s;
+}
+
+.sidebar-links a::after {
+     content: "›";
+     font-size: 20px;
+     line-height: 1;
+     color: #b5c2d3;
+     transition: transform 0.2s, color 0.2s;
 }
 
 .sidebar-links a:hover {
-     color: var(--iau-blue-yonder, #416ea5);
+     background: #f6f9fd;
+     color: var(--adm-blue);
+}
+
+.sidebar-links a:hover::after {
+     color: var(--adm-blue);
+     transform: translateX(3px);
 }
 
 .sidebar-links a.active-link {
-     color: var(--iau-blue-yonder, #416ea5);
+     background: var(--adm-soft);
+     color: var(--adm-blue);
+     font-weight: 700;
+}
+
+.sidebar-links a.active-link::after {
+     color: var(--adm-blue);
 }
 
 .sidebar-links a.active-link::before {
      content: "";
      position: absolute;
-     left: -24px;
-     top: 14px;
-     bottom: 14px;
-     width: 3px;
-     background-color: var(--iau-blue-yonder, #416ea5);
+     left: 0;
+     top: 0;
+     bottom: 0;
+     width: 4px;
+     background: var(--adm-grad);
 }
 
 .sidebar-sub-links {
      list-style: none;
      margin: 0;
-     padding: 0 0 8px 16px;
+     padding: 0 0 8px 14px;
 }
 
 .sidebar-sub-links li {
@@ -310,10 +483,9 @@
 }
 
 .sidebar-sub-links a {
-     padding: 8px 0;
+     padding: 9px 22px;
      font-size: 14px;
      font-weight: 600;
-     letter-spacing: 0.02em;
 }
 
 .sidebar-sub-links a.active-link::before {
@@ -322,38 +494,51 @@
 
 .sidebar-section-label {
      display: block;
-     padding: 14px 0 6px;
-     color: var(--iau-blue-yonder, #416ea5);
+     padding: 14px 22px 6px;
+     color: var(--adm-blue);
      font-size: 15px;
      font-weight: 700;
 }
 
-/* MODULE CARDS FOR FOUNDATION */
+/* ─── MODULE CARDS ─────────────────────────────────────────────── */
 .modules-grid {
      display: grid;
-     grid-template-columns: 1fr 1fr;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
      gap: 24px;
 }
 
 .module-card {
-     background: white;
-     border-radius: 8px;
+     background: #fff;
+     border-radius: 14px;
      overflow: hidden;
-     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-     border: 1px solid #edf2f7;
+     border: 1px solid var(--adm-line);
+     box-shadow: 0 1px 2px rgba(16, 36, 64, 0.04);
      display: flex;
      flex-direction: column;
+     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.module-card:hover {
+     transform: translateY(-4px);
+     box-shadow: var(--adm-shadow-hover);
+     border-color: #d3dfee;
 }
 
 .module-img-box {
      position: relative;
-     height: 180px;
+     aspect-ratio: 16 / 9; /* module banners are 1600x900 with text baked in */
+     overflow: hidden;
 }
 
 .module-img-box img {
      width: 100%;
      height: 100%;
      object-fit: cover;
+     transition: transform 0.5s ease;
+}
+
+.module-card:hover .module-img-box img {
+     transform: scale(1.05);
 }
 
 .module-strip {
@@ -361,112 +546,117 @@
      bottom: 0;
      left: 0;
      width: 100%;
-     height: 6px;
+     height: 4px;
 }
 
-.module-strip.blue {
-     background: linear-gradient(90deg, #005f9e 0%, #009dbb 100%);
-}
-
+.module-strip.blue,
 .module-strip.solid-blue {
-     background: #3182ce;
+     background: var(--adm-grad);
 }
 
 .module-info {
-     padding: 24px;
+     padding: 22px 24px 24px;
      display: flex;
      flex-direction: column;
      flex: 1;
 }
 
 .module-info h4 {
-     font-size: 18px;
-     color: #1a202c;
+     font-size: 19px;
+     color: var(--adm-ink);
      font-weight: 700;
-     margin-bottom: 24px;
+     margin: 0 0 20px;
 }
 
 .module-divider {
-     border: none;
-     border-top: 1px solid #e2e8f0;
-     margin: auto 0 16px 0;
+     display: none;
 }
 
 .module-link {
-     background: transparent;
-     border: none;
-     color: #3182ce;
-     font-size: 14px;
-     font-weight: 500;
-     cursor: pointer;
-     text-align: left;
-     padding: 0;
-     display: flex;
+     margin-top: auto;
+     align-self: flex-start;
+     display: inline-flex;
      align-items: center;
-     transition: color 0.2s;
+     gap: 6px;
+     padding: 9px 16px;
+     border-radius: 10px;
+     background: var(--adm-soft);
+     color: var(--adm-blue);
+     border: none;
+     font-size: 14px;
+     font-weight: 700;
+     cursor: pointer;
+     text-decoration: none;
+     transition: background 0.2s, color 0.2s;
 }
 
-.module-link:hover {
-     color: #2b6cb0;
+.module-link:hover,
+.module-card:hover .module-link {
+     background: var(--adm-grad);
+     color: #fff;
 }
 
-/* RESPONSIVE */
+/* ─── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+     .admissions-sidebar {
+          width: 290px;
+     }
+}
+
 @media (max-width: 900px) {
+     .admissions-hero {
+          height: 190px;
+     }
+
+     .admissions-hero-content {
+          padding: 0 24px;
+     }
+
+     .admissions-hero-content h1 {
+          font-size: 34px;
+     }
+
      .admissions-container {
           flex-direction: column;
+          align-items: stretch;
+          padding: 0 24px;
+          margin-top: 32px;
      }
 
      .admissions-sidebar {
           width: 100%;
-          order: -1;
-          /* Move sidebar to top on mobile */
-     }
-
-     .tabs-list {
-          flex-direction: column;
-     }
-
-     .tab-btn {
-          text-align: center;
      }
 }
 
 @media (max-width: 560px) {
-     .admissions-container {
-          padding: 0 20px;
-     }
-
-     .tab-content-box,
-     .applications-box {
-          padding: 20px;
-     }
-
-     .admissions-hero-content h1 {
-          font-size: 32px;
-     }
-
-     .modules-grid {
-          grid-template-columns: 1fr;
-     }
-}
-
-@media (max-width: 480px) {
      .admissions-hero {
-          height: 180px;
-          margin-top: 60px;
+          height: 170px;
+     }
+
+     .admissions-hero-content {
+          padding: 0 16px;
      }
 
      .admissions-hero-content h1 {
           font-size: 28px;
      }
 
+     .admissions-hero .breadcrumbs {
+          font-size: 13px;
+          margin-bottom: 12px;
+          gap: 6px;
+     }
+
+     .admissions-container {
+          padding: 0 16px;
+          margin-top: 24px;
+     }
+
      .tabs-list {
-          display: flex;
-          flex-direction: row;
+          flex-wrap: nowrap;
           overflow-x: auto;
-          white-space: nowrap;
           scrollbar-width: none;
-          -ms-overflow-style: none;
+          padding-bottom: 4px;
      }
 
      .tabs-list::-webkit-scrollbar {
@@ -474,25 +664,33 @@
      }
 
      .tab-btn {
-          flex: 0 0 auto;
           padding: 10px 16px;
           font-size: 14px;
+          white-space: nowrap;
      }
 
-     .tab-content-box,
+     .tab-content-box {
+          padding: 24px 20px 24px 24px;
+     }
+
      .applications-box {
-          padding: 16px;
+          padding: 24px 20px;
+     }
+
+     .applications-box h3 {
+          font-size: 19px;
+     }
+
+     .apply-btn {
+          width: 100%;
      }
 
      .content-pane h2 {
-          font-size: 20px;
+          font-size: 22px;
      }
 
-     .module-info {
-          padding: 16px;
+     .modules-grid {
+          grid-template-columns: 1fr;
      }
 
-     .module-img-box {
-          height: 140px;
-     }
 }

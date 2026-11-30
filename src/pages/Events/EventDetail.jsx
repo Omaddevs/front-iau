@@ -9,7 +9,6 @@ import {
   IoTimeOutline,
   IoShareSocialOutline,
 } from "react-icons/io5";
-import heroBgVid from "../../all-bg-videos/iau-bg.mp4";
 import { fetchEventDetail } from "../../api/eventsApi";
 import "./EventDetail.css";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -54,7 +53,6 @@ export default function EventDetail() {
 
       {/* ── HERO ─────────────────────────────────────── */}
       <div className="nd-hero">
-        <video className="nd-hero-bg" src={heroBgVid} autoPlay muted loop playsInline />
         <div className="nd-hero-veil" />
         <div className="nd-hero-inner">
           <div className="nd-bc">

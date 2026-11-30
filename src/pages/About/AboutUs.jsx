@@ -8,7 +8,6 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import cityImg from "../../more-about-us-images/about-city.png";
 import videoCoverImg from "../../more-about-us-images/iau-video-image.png";
 import presidentImg from "../../more-about-us-images/president-about.jpg";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 
 export default function AboutUs() {
      const [isVideoOpen, setIsVideoOpen] = React.useState(false);
@@ -18,9 +17,6 @@ export default function AboutUs() {
           <div className="about-page">
                {/* HERO SECTION */}
                <div className="about-hero">
-                    <video autoPlay loop muted playsInline className="about-hero-img" style={{ objectFit: 'cover' }}>
-                         <source src={bgVideo} type="video/mp4" />
-                    </video>
                     <div className="about-hero-overlay"></div>
                     <h1 className="about-title">{t("about.heroTitle")}</h1>
                </div>

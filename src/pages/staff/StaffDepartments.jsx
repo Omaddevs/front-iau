@@ -4,6 +4,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import DepartmentCard from "../../components/staff/DepartmentCard";
 import { fetchDepartments } from "../../api/staffApi";
 import "./StaffDepartments.css";
+import InnerContactCard from "../../components/InnerContactCard";
 
 export default function StaffDepartments() {
   const location = useLocation();
@@ -78,6 +79,7 @@ export default function StaffDepartments() {
                   </Link>
                 ))}
               </div>
+              <InnerContactCard />
             </aside>
           </div>
         </div>

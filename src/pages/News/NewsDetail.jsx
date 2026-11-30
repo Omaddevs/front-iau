@@ -17,7 +17,6 @@ import {
 } from "react-icons/io5";
 
 import "./NewsDetail.css";
-import heroBgVid from "../../all-bg-videos/iau-bg.mp4";
 import { fetchNewsDetail } from "../../api/newsApi";
 
 const PLACEHOLDER_IMG = "https://placehold.co/800x450/1a6b3a/ffffff?text=IAU+News";
@@ -75,14 +74,6 @@ export default function NewsDetail() {
 
       {/* ── HERO ─────────────────────────────────── */}
       <div className="nd-hero">
-        <video
-          className="nd-hero-bg"
-          src={heroBgVid}
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
         <div className="nd-hero-veil" />
         <div className="nd-hero-inner">
           <div className="nd-bc">

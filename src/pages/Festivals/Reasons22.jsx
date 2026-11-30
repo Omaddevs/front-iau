@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import "./Reasons22.css";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 
 export default function Reasons22() {
     const { t } = useLanguage();
@@ -16,15 +15,6 @@ export default function Reasons22() {
         <div className="reasons22-page">
             {/* PAGE HEADER */}
             <div className="reasons22-hero">
-                <video
-                    className="reasons22-hero-video"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                >
-                    <source src={bgVideo} type="video/mp4" />
-                </video>
                 <div className="reasons22-hero-overlay"></div>
                 <div className="reasons22-hero-content">
                     <h1>{t("festivalsExtra.heroReasons22")}</h1>

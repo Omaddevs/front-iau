@@ -2,43 +2,4 @@
   background-color: #f7f9fc;
 }
 
-.intl-dept-hero {
-  height: 250px;
-  min-height: 250px;
-}
-
-.intl-dept-hero::after {
-  background: linear-gradient(
-    160deg,
-    rgba(65, 110, 165, 0.48) 0%,
-    rgba(65, 110, 165, 0.64) 45%,
-    rgba(65, 110, 165, 0.8) 100%
-  ) !important;
-}
-
-.intl-dept-hero .admissions-hero-content {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  max-width: 100%;
-  padding: 0 24px;
-}
-
-.intl-dept-hero .admissions-hero-content h1 {
-  font-size: clamp(1.35rem, 3vw, 2rem);
-  line-height: 1.25;
-  max-width: 900px;
-  width: 100%;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.intl-dept-hero .breadcrumbs {
-  justify-content: center;
-  width: 100%;
-}
+/* Hero styling comes from Admissions/AdmissionsShared.css (shared inner-page hero). */

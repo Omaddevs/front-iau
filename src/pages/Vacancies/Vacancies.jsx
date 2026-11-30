@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { IoChevronForwardOutline } from "react-icons/io5";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { fetchVacanciesList } from "../../api/vacanciesApi";
 import VacancyCard from "./VacancyCard";
 import "./Vacancies.css";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const PAGE_SIZE = 8;
 
@@ -46,9 +46,6 @@ export default function Vacancies() {
   return (
     <div className="vac-page">
       <section className="vac-hero">
-        <video className="vac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="vac-hero-overlay" />
         <div className="vac-hero-content">
           <nav className="vac-breadcrumb" aria-label="Breadcrumb">
@@ -139,6 +136,7 @@ export default function Vacancies() {
                   </Link>
                 ))}
               </div>
+              <InnerContactCard />
             </aside>
           </div>
         </div>

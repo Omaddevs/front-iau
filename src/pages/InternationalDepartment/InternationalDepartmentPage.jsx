@@ -10,7 +10,8 @@ import { getIntlDeptPage, INTL_DEPT_PAGES } from "./internationalDeptPages";
 import "../Admissions/AdmissionsShared.css";
 import "../Admissions/ModernAdmissionsHero.css";
 import "./InternationalDepartmentPage.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import campusHeroImg from "../../images/campus-hero.webp";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const PAGE_CONTENT = {
   cooperation: CooperationDepartmentContent,
@@ -37,9 +38,7 @@ export default function InternationalDepartmentPage({ pageId }) {
   return (
     <div className="admissions-page intl-dept-page hta-page">
       <div className="admissions-hero intl-dept-hero hta-hero">
-        <video className="admissions-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
+        <img className="admissions-hero-img" src={campusHeroImg} alt="" aria-hidden="true" />
         <div className="admissions-hero-content">
           <InternationalDeptBreadcrumbs
             items={[{ label: pageTitle, current: true }]}
@@ -69,6 +68,7 @@ export default function InternationalDepartmentPage({ pageId }) {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

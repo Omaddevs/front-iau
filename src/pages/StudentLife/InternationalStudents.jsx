@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./AcademicCalendar.css";
 import "./InternationalStudents.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import imgCampus from "../../images/campus.PNG";
 import imgSection from "../../images/sectionImage.jpg";
 import imgRau from "../../images/rau-right.png";
@@ -11,6 +10,7 @@ import imgEvents from "../../images/events.jpg";
 import imgGallery1 from "../../images/image2.jpg";
 import imgGallery2 from "../../images/image3.jpg";
 import imgGallery3 from "../../images/newsBig.jpg";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const GALLERY_IMAGES = [
   { src: imgGallery1, alt: "Student life at IAU" },
@@ -63,9 +63,6 @@ export default function InternationalStudents() {
   return (
     <div className="academic-calendar-page">
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <h1>{t("intlStudents.heroTitle")}</h1>
@@ -251,6 +248,7 @@ export default function InternationalStudents() {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

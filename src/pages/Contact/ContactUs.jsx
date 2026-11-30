@@ -14,7 +14,6 @@ import {
      IoAlertCircleOutline,
 } from "react-icons/io5";
 
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { submitContactForm } from "../../api/contactApi";
 
 export default function ContactUs() {
@@ -48,9 +47,6 @@ export default function ContactUs() {
      return (
           <div className="contact-page">
                <div className="contact-hero">
-                    <video autoPlay loop muted playsInline className="contact-hero-img" style={{ objectFit: 'cover' }}>
-                         <source src={bgVideo} type="video/mp4" />
-                    </video>
                     <div className="contact-hero-overlay"></div>
                     <h1 className="contact-title">{t("contact.heroTitle")}</h1>
                </div>

@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +15,24 @@ const PORT = process.env.PORT || 4001;
 
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
+
+// ── Write protection ────────────────────────────────────────────────────────
+// Create / update / delete need `Authorization: Bearer <ECOACTIVE_ADMIN_TOKEN>`.
+// If the token is not configured, writes are disabled entirely.
+const ADMIN_TOKEN = process.env.ECOACTIVE_ADMIN_TOKEN || "";
+
+function requireAdmin(req, res, next) {
+  if (!ADMIN_TOKEN) {
+    return res.status(403).json({ error: "Write access is disabled (ECOACTIVE_ADMIN_TOKEN is not set)." });
+  }
+  const header = req.get("authorization") || "";
+  const given = Buffer.from(header.startsWith("Bearer ") ? header.slice(7) : "");
+  const expected = Buffer.from(ADMIN_TOKEN);
+  if (given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
+    return res.status(401).json({ error: "Unauthorized." });
+  }
+  return next();
+}
 
 async function readPosts() {
   try {
@@ -159,7 +178,7 @@ app.get("/api/ekofaol-news/:id/", async (req, res) => {
   }
 });
 
-app.post("/api/ecoactive/posts", async (req, res) => {
+app.post("/api/ecoactive/posts", requireAdmin, async (req, res) => {
   const { error, data } = validatePayload(req.body || {});
   if (error) return res.status(400).json({ error });
 
@@ -180,7 +199,7 @@ app.post("/api/ecoactive/posts", async (req, res) => {
   }
 });
 
-app.patch("/api/ecoactive/posts/:id", async (req, res) => {
+app.patch("/api/ecoactive/posts/:id", requireAdmin, async (req, res) => {
   const { id } = req.params;
   const { error, data } = validatePayload(req.body || {});
   if (error) return res.status(400).json({ error });
@@ -203,7 +222,7 @@ app.patch("/api/ecoactive/posts/:id", async (req, res) => {
   }
 });
 
-app.delete("/api/ecoactive/posts/:id", async (req, res) => {
+app.delete("/api/ecoactive/posts/:id", requireAdmin, async (req, res) => {
   const { id } = req.params;
   try {
     const posts = await readPosts();

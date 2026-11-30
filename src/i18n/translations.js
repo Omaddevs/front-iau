@@ -77,6 +77,7 @@ export const translations = {
 
     // ── Section (President Quote) ───────────────────────────
     section: {
+      eyebrow: "Our vision",
       quote: "Our main goal is to develop agriculture based on science-based methods and best practices",
       president: "Shavkat Mirziyoyev",
       presidentTitle: "President of the Republic of Uzbekistan",
@@ -114,6 +115,7 @@ export const translations = {
       faculties: "Faculties",
       programmes: "Programmes",
       exploreAll: "Explore all programmes",
+      eyebrow: "Study at IAU",
     },
 
     // ── PartnersSection ─────────────────────────────────────
@@ -857,6 +859,13 @@ export const translations = {
     },
 
     // ── Common ────────────────────────────────────────────────
+    notFound: {
+      title: "Page not found",
+      text: "The page you are looking for doesn't exist or has been moved.",
+      home: "Go to homepage",
+      contact: "Contact us",
+      back: "Go back",
+    },
     common: {
       home: "Home",
       seeMore: "See more",
@@ -995,6 +1004,11 @@ export const translations = {
     },
 
     // ── Admissions sidebar / tabs ──────────────────────────────
+    innerPage: {
+      questionsTitle: "Have questions?",
+      questionsText: "Call or message us — we are happy to help.",
+      questionsCta: "Contact us",
+    },
     admissionsExtra: {
       sidebarTitle: "Admissions",
       tabModules: "Modules",
@@ -1248,6 +1262,7 @@ export const translations = {
     },
 
     section: {
+      eyebrow: "Bizning maqsadimiz",
       quote: "Asosiy maqsadimiz — qishloq xo'jaligini ilmiy usullar va ilg'or amaliyotlar asosida rivojlantirish",
       president: "Shavkat Mirziyoyev",
       presidentTitle: "O'zbekiston Respublikasi Prezidenti",
@@ -1282,6 +1297,7 @@ export const translations = {
       faculties: "Fakultetlar",
       programmes: "Dasturlar",
       exploreAll: "Barcha dasturlarni ko'rish",
+      eyebrow: "IAU'da ta'lim",
     },
 
     partners: {
@@ -2011,6 +2027,13 @@ export const translations = {
       },
     },
 
+    notFound: {
+      title: "Sahifa topilmadi",
+      text: "Siz qidirayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.",
+      home: "Bosh sahifaga",
+      contact: "Bog'lanish",
+      back: "Orqaga",
+    },
     common: {
       home: "Asosiy",
       seeMore: "Ko'proq ko'rish",
@@ -2142,6 +2165,11 @@ export const translations = {
       askBtn: "Qabul bo'limiga murojaat",
     },
 
+    innerPage: {
+      questionsTitle: "Savolingiz bormi?",
+      questionsText: "Bizga qo'ng'iroq qiling yoki xabar yuboring — yordam berishdan mamnunmiz.",
+      questionsCta: "Murojaat yuborish",
+    },
     admissionsExtra: {
       sidebarTitle: "Qabul",
       tabModules: "Modullar",
@@ -2390,6 +2418,7 @@ export const translations = {
     },
 
     section: {
+      eyebrow: "Наша цель",
       quote: "Наша главная цель — развивать сельское хозяйство на основе научных методов и передовых практик",
       president: "Шавкат Мирзиёев",
       presidentTitle: "Президент Республики Узбекистан",
@@ -2424,6 +2453,7 @@ export const translations = {
       faculties: "Факультеты",
       programmes: "Программы",
       exploreAll: "Все программы",
+      eyebrow: "Обучение в IAU",
     },
 
     partners: {
@@ -3153,6 +3183,13 @@ export const translations = {
       },
     },
 
+    notFound: {
+      title: "Страница не найдена",
+      text: "Страница, которую вы ищете, не существует или была перемещена.",
+      home: "На главную",
+      contact: "Связаться с нами",
+      back: "Назад",
+    },
     common: {
       home: "Главная",
       seeMore: "Смотреть все",
@@ -3284,6 +3321,11 @@ export const translations = {
       askBtn: "Связаться с приёмной комиссией",
     },
 
+    innerPage: {
+      questionsTitle: "Остались вопросы?",
+      questionsText: "Позвоните или напишите нам — мы с радостью поможем.",
+      questionsCta: "Отправить обращение",
+    },
     admissionsExtra: {
       sidebarTitle: "Поступление",
       tabModules: "Модули",

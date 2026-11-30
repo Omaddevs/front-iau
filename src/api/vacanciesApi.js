@@ -1,5 +1,8 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
-const SECONDARY_BASE_URL = "http://localhost:4001/api";
+// Optional second backend (local Express API). Only used when configured, or in
+// `npm run dev`; a production build never calls the visitor's own localhost.
+const SECONDARY_BASE_URL =
+  import.meta.env.VITE_SECONDARY_API_URL || (import.meta.env.DEV ? "http://localhost:4001/api" : "");
 
 async function requestJson(urls) {
   let lastError = null;
@@ -22,7 +25,7 @@ async function requestJson(urls) {
 
 function vacancyUrls(path, query = "") {
   const suffix = `${path}${query}`;
-  return [`${BASE_URL}${suffix}`, `${SECONDARY_BASE_URL}${suffix}`];
+  return [BASE_URL, SECONDARY_BASE_URL].filter(Boolean).map((base) => `${base}${suffix}`);
 }
 
 export async function fetchVacanciesList(params = {}) {

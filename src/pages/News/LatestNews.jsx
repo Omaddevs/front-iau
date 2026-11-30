@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./LatestNews.css";
 import { IoCalendarOutline, IoEyeOutline, IoChevronForwardOutline } from "react-icons/io5";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { fetchNewsList, fetchCategories } from "../../api/newsApi";
 
 const PAGE_SIZE = 12;
@@ -75,9 +74,6 @@ export default function LatestNews() {
     <div className="latest-news-page">
       {/* Hero */}
       <section className="news-hero">
-        <video className="news-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="news-hero-overlay dark-gradient" />
         <div className="news-hero-content">
           <h1>{t("newsPage.heroTitle")}</h1>

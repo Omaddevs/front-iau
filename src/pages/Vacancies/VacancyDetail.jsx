@@ -10,7 +10,6 @@ import {
   IoCloseCircleOutline,
 } from "react-icons/io5";
 import { FaTelegramPlane } from "react-icons/fa";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { fetchVacancyDetail, submitVacancyApplication } from "../../api/vacanciesApi";
 import { renderRichText, renderInlineBold, stripBulletPrefix } from "./richText";
 import "../News/NewsDetail.css";
@@ -75,7 +74,6 @@ export default function VacancyDetail() {
   return (
     <div className="nd-page">
       <div className="nd-hero">
-        <video className="nd-hero-bg" src={bgVideo} autoPlay muted loop playsInline />
         <div className="nd-hero-veil" />
         <div className="nd-hero-inner">
           <div className="nd-bc">

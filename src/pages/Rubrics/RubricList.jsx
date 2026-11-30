@@ -14,7 +14,6 @@ import {
 } from "react-icons/io5";
 
 import "./Rubrics.css";
-import heroBgVid from "../../all-bg-videos/iau-bg.mp4";
 import { fetchRubricPosts } from "../../api/rubricsApi";
 import { RUBRICS, RUBRIC_LIST } from "./rubrics";
 import { RubricCover, RubricIcon } from "./RubricParts";
@@ -71,7 +70,6 @@ export default function RubricList({ rubric: slug }) {
     <div className="rb-page">
       {/* ── HERO ── */}
       <section className="rb-hero">
-        <video className="rb-hero-bg" src={heroBgVid} autoPlay muted loop playsInline />
         <div className="rb-hero-veil" />
         <div className="rb-hero-inner">
           <nav className="rb-bc" aria-label="Breadcrumb">

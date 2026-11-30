@@ -2,8 +2,8 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
+import InnerContactCard from "../../components/InnerContactCard";
 import "../StudentLife/AcademicCalendar.css"; // Reuse styling
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 
 export default function StudentHandbook() {
   const { t } = useLanguage();
@@ -28,9 +28,6 @@ export default function StudentHandbook() {
     <div className="academic-calendar-page">
       {/* Hero header */}
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <h1>{t("studentLife.heroStudentHandbook")}</h1>
@@ -72,6 +69,7 @@ export default function StudentHandbook() {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

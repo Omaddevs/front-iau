@@ -3,7 +3,6 @@ import "./Gucae.css";
 import "./ScientificCouncil.css";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { IoMail } from "react-icons/io5";
 
 import img1 from "../../chain-images/chain1.png";
@@ -18,6 +17,7 @@ import img10 from "../../chain-images/chain10.png";
 import img11 from "../../chain-images/chain11.png";
 import img12 from "../../chain-images/chain12.png";
 import img13 from "../../chain-images/chain13.png";
+import InnerContactCard from "../../components/InnerContactCard";
 
 export default function Gucae() {
     const [activeTab, setActiveTab] = useState("gucae");
@@ -49,15 +49,6 @@ export default function Gucae() {
         <div className="sc-page">
             {/* PAGE HEADER */}
             <div className="sc-hero">
-                <video
-                    className="sc-hero-video"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                >
-                    <source src={bgVideo} type="video/mp4" />
-                </video>
                 <div className="sc-hero-overlay"></div>
                 <div className="sc-hero-content">
                     <h1 className="sc-title">{t("research.heroGucae")}</h1>
@@ -161,6 +152,7 @@ export default function Gucae() {
                             </li>
                         </ul>
                     </div>
+                    <InnerContactCard />
                 </aside>
             </div>
         </div>

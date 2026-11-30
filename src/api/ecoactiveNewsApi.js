@@ -1,8 +1,15 @@
 import localPlaceholder from "../images/sectionImage.jpg";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
-const SECONDARY_BASE_URL = "http://localhost:4001/api";
+// Optional second backend (local Express API). Only used when configured, or in
+// `npm run dev`; a production build never calls the visitor's own localhost.
+const SECONDARY_BASE_URL =
+  import.meta.env.VITE_SECONDARY_API_URL || (import.meta.env.DEV ? "http://localhost:4001/api" : "");
 const PLACEHOLDER_IMG = localPlaceholder;
+
+function backendUrls(suffix) {
+  return [BASE_URL, SECONDARY_BASE_URL].filter(Boolean).map((base) => `${base}${suffix}`);
+}
 
 function resolveMediaUrl(url) {
   if (!url) return null;
@@ -40,19 +47,6 @@ function normalizeItem(item) {
   };
 }
 
-const FALLBACK_LIST = [
-  {
-    id: "demo-1",
-    title: "Tree planting drive: students plant 250 trees",
-    text: "A large greening campaign was held on campus as part of the Green Space initiative.",
-    body: "Students, faculty, and volunteers joined a community clean-up and planting day. During the event, 250 ornamental and fruit trees were planted.\n\nAn open discussion on environmental awareness was held at the end of the day.",
-    date: "2026-05-20",
-    views: 0,
-    img: PLACEHOLDER_IMG,
-    categories: [{ name: "Green Space" }],
-    gallery_images: [],
-  },
-];
 
 export async function fetchEkofaolNewsList(params = {}) {
   const query = new URLSearchParams();
@@ -62,10 +56,7 @@ export async function fetchEkofaolNewsList(params = {}) {
   if (params.search) query.set("search", params.search);
   const qs = query.toString();
 
-  const urls = [
-    `${BASE_URL}/ekofaol-news/${qs ? `?${qs}` : ""}`,
-    `${SECONDARY_BASE_URL}/ekofaol-news/${qs ? `?${qs}` : ""}`,
-  ];
+  const urls = backendUrls(`/ekofaol-news/${qs ? `?${qs}` : ""}`);
 
   for (const url of urls) {
     try {
@@ -81,14 +72,13 @@ export async function fetchEkofaolNewsList(params = {}) {
     }
   }
 
-  return { count: FALLBACK_LIST.length, results: FALLBACK_LIST.map(normalizeItem) };
+  // Every backend failed: let the page show its error state. Never substitute
+  // made-up articles, visitors would take them for real news.
+  throw new Error("");
 }
 
 export async function fetchEkofaolNewsDetail(id) {
-  const urls = [
-    `${BASE_URL}/ekofaol-news/${id}/`,
-    `${SECONDARY_BASE_URL}/ekofaol-news/${id}/`,
-  ];
+  const urls = backendUrls(`/ekofaol-news/${id}/`);
 
   for (const url of urls) {
     try {
@@ -101,7 +91,5 @@ export async function fetchEkofaolNewsDetail(id) {
     }
   }
 
-  const found = FALLBACK_LIST.find((x) => String(x.id) === String(id));
-  if (found) return normalizeItem({ ...found, views: Number(found.views || 0) + 1 });
   throw new Error("Article not found");
 }

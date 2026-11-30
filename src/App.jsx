@@ -1,4 +1,5 @@
 import "./App.css";
+import "./styles/inner-pages.css";
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AccessibilityToolbar from "./components/AccessibilityToolbar/AccessibilityToolbar";
@@ -57,6 +58,7 @@ const EkofaolNewsDetail = lazy(() => import("./pages/StudentLife/EkofaolNewsDeta
 const RubricList = lazy(() => import("./pages/Rubrics/RubricList"));
 const RubricDetail = lazy(() => import("./pages/Rubrics/RubricDetail"));
 const LatestNews = lazy(() => import("./pages/News/LatestNews"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 const NewsDetail = lazy(() => import("./pages/News/NewsDetail"));
 const AllEvents = lazy(() => import("./pages/Events/AllEvents"));
 const EventDetail = lazy(() => import("./pages/Events/EventDetail"));
@@ -68,9 +70,9 @@ function Home() {
     <>
       <Header />
       <Section />
+      <AcademicsProgram />
       <NewsSection />
       <EventsSection />
-      <AcademicsProgram />
       <PartnersSection />
       <UsefulLinks />
     </>
@@ -138,6 +140,7 @@ function AppRoutes() {
       <Route path="/admin/*" element={<Navigate to="/" replace />} />
       <Route path="/our-staff" element={<Navigate to="/staff" replace />} />
       <Route path="/department-community" element={<Navigate to="/staff" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

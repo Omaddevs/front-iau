@@ -7,7 +7,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { IoCalendarOutline, IoChevronForwardOutline, IoHome } from "react-icons/io5";
 import "./EkofaolNewsDetail.css";
-import heroBgVid from "../../all-bg-videos/iau-bg.mp4";
 import sectionPlaceholder from "../../images/sectionImage.jpg";
 import { fetchEkofaolNewsDetail } from "../../api/ecoactiveNewsApi";
 
@@ -88,7 +87,6 @@ export default function EkofaolNewsDetail() {
   return (
     <div className="eco-nd-page">
       <div className="eco-nd-hero">
-        <video className="eco-nd-hero-bg" src={heroBgVid} autoPlay muted loop playsInline />
         <div className="eco-nd-hero-veil" />
         <div className="eco-nd-hero-inner">
           <div className="eco-nd-bc">

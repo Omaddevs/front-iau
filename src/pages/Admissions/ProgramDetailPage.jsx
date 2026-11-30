@@ -16,7 +16,6 @@ import {
   IoStatsChartOutline,
 } from "react-icons/io5";
 import { useLanguage } from "../../i18n/LanguageContext";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import {
   DEFAULT_UNDERGRADUATE_TRACK,
   getUndergraduateTrackPath,
@@ -28,6 +27,7 @@ import ProgramDetailSidebar from "./tracks/ProgramDetailSidebar";
 import "./AdmissionsShared.css";
 import "./ModernAdmissionsHero.css";
 import "./ProgramDetailPage.css";
+import campusHeroImg from "../../images/campus-hero.webp";
 
 const SKILL_ICONS = {
   skillQuant: IoStatsChartOutline,
@@ -451,9 +451,7 @@ export default function ProgramDetailPage({ programId }) {
   return (
     <div className={`admissions-page pd-page pd-page--${program.layout}`}>
       <div className={`admissions-hero pd-hero pd-hero--${program.layout}`}>
-        <video className="admissions-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
+        <img className="admissions-hero-img" src={campusHeroImg} alt="" aria-hidden="true" />
         <div className="hero-overlay" />
         <div className="admissions-hero-content">
           <AdmissionsBreadcrumbs

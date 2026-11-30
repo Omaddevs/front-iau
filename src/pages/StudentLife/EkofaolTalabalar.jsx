@@ -4,8 +4,8 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { IoCalendarOutline, IoChevronForwardOutline } from "react-icons/io5";
 import "./AcademicCalendar.css";
 import "./EkofaolTalabalar.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import { fetchEkofaolNewsList } from "../../api/ecoactiveNewsApi";
+import InnerContactCard from "../../components/InnerContactCard";
 
 
 const PAGE_SIZE = 8;
@@ -61,9 +61,6 @@ export default function EkofaolTalabalar() {
   return (
     <div className="academic-calendar-page eco-page">
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <h1>{t("eco.heroTitle")}</h1>
@@ -175,6 +172,7 @@ export default function EkofaolTalabalar() {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

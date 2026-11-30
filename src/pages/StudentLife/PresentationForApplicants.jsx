@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./AcademicCalendar.css";
 import "./PresentationForApplicants.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 export default function PresentationForApplicants() {
   const { t } = useLanguage();
@@ -27,9 +27,6 @@ export default function PresentationForApplicants() {
   return (
     <div className="academic-calendar-page">
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <h1>{t("presentation.heroTitle")}</h1>
@@ -86,6 +83,7 @@ export default function PresentationForApplicants() {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

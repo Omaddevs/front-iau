@@ -21,7 +21,7 @@
   overflow: hidden;
 }
 
-.hero-bg-image {
+.hero .hero-bg-image {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -29,14 +29,19 @@
   height: 100%;
   min-width: 100%;
   min-height: 100%;
-  transform: translate(-50%, -50%);
+  /* hero.mp4 has ~59px black bars baked into each side (1920x1014 file,
+     1802px real picture). scale(1.07) pushes them out of view.
+     Remove the scale once the video is re-exported without bars. */
+  transform: translate(-50%, -50%) scale(1.07);
   object-fit: cover;
   object-position: center center;
   pointer-events: none;
   filter: brightness(0.88) saturate(0.97) contrast(1.01);
 }
 
-.hero-overlay {
+/* Scoped to .hero so other pages' .hero-overlay rules can't override it,
+   and it doesn't bleed into them. */
+.hero .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;

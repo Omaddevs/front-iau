@@ -12,7 +12,7 @@ import InternationalDeptBreadcrumbs from "./InternationalDeptBreadcrumbs";
 import "../StudentLife/AcademicCalendar.css";
 import "./InternationalDepartmentContent.css";
 import "./KelajakkaQadamProgram.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const PDF_URL = "/pdfs/tadbirkorlikka-ilk-qadam.pdf";
 
@@ -29,9 +29,6 @@ export default function KelajakkaQadamProgramPage() {
   return (
     <div className="academic-calendar-page kq-doc-page">
       <div className="ac-hero">
-        <video className="ac-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
         <div className="ac-hero-overlay" />
         <div className="ac-hero-content">
           <InternationalDeptBreadcrumbs
@@ -60,6 +57,7 @@ export default function KelajakkaQadamProgramPage() {
               </li>
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
 
         <div className="ac-main kq-doc-main">

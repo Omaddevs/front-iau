@@ -4,7 +4,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import "./ScientificCouncil.css";
 
 import gapImg from "../../research-image/gap-image.jpg";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const members = [
      {
@@ -93,15 +93,6 @@ export default function ScientificCouncil() {
      return (
           <div className="sc-page">
                <div className="sc-hero">
-                    <video
-                         className="sc-hero-video"
-                         autoPlay
-                         loop
-                         muted
-                         playsInline
-                    >
-                         <source src={bgVideo} type="video/mp4" />
-                    </video>
                     <div className="sc-hero-overlay"></div>
                     <div className="sc-hero-content">
                          <h1 className="sc-title">
@@ -173,6 +164,7 @@ export default function ScientificCouncil() {
                                    </li>
                               </ul>
                          </div>
+                         <InnerContactCard />
                     </aside>
                </div>
           </div>

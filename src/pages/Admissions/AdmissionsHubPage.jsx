@@ -10,7 +10,8 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { ADMISSIONS_HUB_PAGES, getAdmissionsHubPage } from "./admissionsHubPages";
 import "./AdmissionsShared.css";
 import "./ModernAdmissionsHero.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import campusHeroImg from "../../images/campus-hero.webp";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const ROADMAP_PAGES = {
   "how-to-apply": HowToApplyRoadmap,
@@ -37,9 +38,7 @@ export default function AdmissionsHubPage({ pageId }) {
   return (
     <div className={`admissions-page ${hasRoadmap ? "hta-page" : ""} ${page.id === "admission-results-2026" ? "admissions-page--results" : ""}`}>
       <div className={`admissions-hero ${hasRoadmap ? "hta-hero" : ""}`}>
-        <video className="admissions-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
+        <img className="admissions-hero-img" src={campusHeroImg} alt="" aria-hidden="true" />
         {!hasRoadmap && <div className="hero-overlay" />}
         <div className="admissions-hero-content">
           <AdmissionsBreadcrumbs
@@ -81,6 +80,7 @@ export default function AdmissionsHubPage({ pageId }) {
               ))}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
         )}
       </div>

@@ -5,7 +5,7 @@ import "./ResearchProjects.css";
 import "./ScientificCouncil.css";
 import img1 from "../../research-images/3.png";
 import img2 from "../../research-images/4.png";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 export default function ResearchProjects() {
      const [selectedProject, setSelectedProject] = useState(null);
@@ -117,9 +117,6 @@ export default function ResearchProjects() {
      return (
           <div className="sc-page">
                <div className="sc-hero">
-                    <video className="sc-hero-video" autoPlay loop muted playsInline>
-                         <source src={bgVideo} type="video/mp4" />
-                    </video>
                     <div className="sc-hero-overlay"></div>
                     <div className="sc-hero-content">
                          <h1 className="sc-title">{t("research.heroResearchProjects")}</h1>
@@ -174,6 +171,7 @@ export default function ResearchProjects() {
                                    </li>
                               </ul>
                          </div>
+                         <InnerContactCard />
                     </aside>
                </div>
 

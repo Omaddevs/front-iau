@@ -6,7 +6,6 @@ import AdmissionsBreadcrumbs from "./AdmissionsBreadcrumbs";
 import { UNDERGRADUATE_ROOT_PATH } from "./admissionsBreadcrumbPaths";
 import { Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 import {
   DEFAULT_UNDERGRADUATE_TRACK,
   isUndergraduateTrack,
@@ -16,6 +15,7 @@ import AdmissionsSidebar from "./tracks/AdmissionsSidebar";
 import UzbekTrackContent from "./tracks/UzbekTrackContent";
 import EnglishTrackContent from "./tracks/EnglishTrackContent";
 import RussianTrackContent from "./tracks/RussianTrackContent";
+import campusHeroImg from "../../images/campus-hero.webp";
 
 const TRACK_CONTENT = {
   uzbek: UzbekTrackContent,
@@ -37,9 +37,7 @@ export default function UndergraduateTrack() {
   return (
     <div className={`admissions-page ug-track--${trackParam}`}>
       <div className={`admissions-hero ug-hero--${trackParam}`}>
-        <video className="admissions-hero-video" autoPlay loop muted playsInline>
-          <source src={bgVideo} type="video/mp4" />
-        </video>
+        <img className="admissions-hero-img" src={campusHeroImg} alt="" aria-hidden="true" />
         <div className="hero-overlay"></div>
         <div className="admissions-hero-content">
           <AdmissionsBreadcrumbs

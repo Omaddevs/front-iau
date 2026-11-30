@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./ResearchProjects.css";
 import "./ScientificCouncil.css";
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
+import InnerContactCard from "../../components/InnerContactCard";
 
 export default function ResearchPublication() {
      const [openPubYear, setOpenPubYear] = useState(null);
@@ -86,9 +86,6 @@ export default function ResearchPublication() {
      return (
           <div className="sc-page">
                <div className="sc-hero">
-                    <video className="sc-hero-video" autoPlay loop muted playsInline>
-                         <source src={bgVideo} type="video/mp4" />
-                    </video>
                     <div className="sc-hero-overlay"></div>
                     <div className="sc-hero-content">
                          <h1 className="sc-title">{t("research.heroResearchPublication")}</h1>
@@ -147,6 +144,7 @@ export default function ResearchPublication() {
                                    </li>
                               </ul>
                          </div>
+                         <InnerContactCard />
                     </aside>
                </div>
           </div>

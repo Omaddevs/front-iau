@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import "./AdmissionsShared.css";
 import AdmissionsBreadcrumbs from "./AdmissionsBreadcrumbs";
+import AdmissionsContactCard from "./AdmissionsContactCard";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import heroImg from "../../images/campus.PNG";
+import campusHeroImg from "../../images/campus-hero.webp";
 import agriImg from "../../iau-images/1.png"; // Placeholder
 import businessImg from "../../iau-images/2.png"; // Placeholder
-import bgVideo from "../../all-bg-videos/iau-bg.mp4";
 
 export default function Foundation() {
      const [activeTab, setActiveTab] = useState("courseContent");
@@ -16,15 +17,7 @@ export default function Foundation() {
           <div className="admissions-page">
                {/* PAGE HEADER */}
                <div className="admissions-hero">
-                    <video
-                         className="admissions-hero-video"
-                         autoPlay
-                         loop
-                         muted
-                         playsInline
-                    >
-                         <source src={bgVideo} type="video/mp4" />
-                    </video>
+                    <img className="admissions-hero-img" src={campusHeroImg} alt="" aria-hidden="true" />
                     <div className="hero-overlay"></div>
                     <div className="admissions-hero-content">
                          <AdmissionsBreadcrumbs
@@ -143,6 +136,7 @@ export default function Foundation() {
                                    </li>
                               </ul>
                          </div>
+                         <AdmissionsContactCard />
                     </div>
 
                </div>
