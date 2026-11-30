@@ -22,7 +22,6 @@ import ScrollTopButton from "./components/ScrollTopButton";
 
 const StaffDepartments = lazy(() => import("./pages/staff/StaffDepartments"));
 const DepartmentCommunity = lazy(() => import("./pages/staff/DepartmentCommunity"));
-const PreFoundation = lazy(() => import("./pages/Admissions/PreFoundation"));
 const Foundation = lazy(() => import("./pages/Admissions/Foundation"));
 const UndergraduateTrack = lazy(() => import("./pages/Admissions/UndergraduateTrack"));
 const AdmissionsHubPage = lazy(() => import("./pages/Admissions/AdmissionsHubPage"));
@@ -93,7 +92,7 @@ function AppRoutes() {
       <Route path="/admissions/offer-holder-guide" element={<AdmissionsHubPage pageId="offer-holder-guide" />} />
       <Route path="/admissions/tuition-fees" element={<AdmissionsHubPage pageId="tuition-fees" />} />
       <Route path="/admissions/open-days" element={<AdmissionsHubPage pageId="open-days" />} />
-      <Route path="/admissions/pre-foundation" element={<PreFoundation />} />
+      <Route path="/admissions/pre-foundation" element={<Navigate to="/admissions/foundation" replace />} />
       <Route path="/admissions/foundation" element={<Foundation />} />
       <Route path="/admissions/undergraduate" element={<Navigate to="/admissions/undergraduate/english" replace />} />
       <Route path="/admissions/undergraduate/:track" element={<UndergraduateTrack />} />

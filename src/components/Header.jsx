@@ -60,13 +60,6 @@ export default function Header() {
 
   const cards = [
     {
-      title: t("header.cards.preFoundation.title"),
-      sub: t("header.cards.preFoundation.sub"),
-      icon: <IoSchoolOutline />,
-      tone: "teal",
-      link: "/admissions/pre-foundation",
-    },
-    {
       title: t("header.cards.foundation.title"),
       sub: t("header.cards.foundation.sub"),
       icon: <IoBookOutline />,
@@ -169,7 +162,7 @@ export default function Header() {
               allowTouchMove={false}
               className="hero-swiper"
             >
-              {cards.map((c, i) => (
+              {[...cards, ...cards].map((c, i) => (
                 <SwiperSlide key={i}>
                   <button
                     className={`hero-card ${c.tone}`}

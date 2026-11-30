@@ -98,7 +98,6 @@ export default function Navbar() {
     const dropdowns = useMemo(
         () => ({
             about: [
-                "PRE-FOUNDATION",
                 "FOUNDATION",
                 "UNDERGRADUATE",
                 "POSTGRADUATE",
@@ -188,7 +187,6 @@ export default function Navbar() {
     // ── nav dropdown label lookup (key → translated string) ──
     const nl = (key) => t(`nav.${key}`);
     const navLabels = {
-        "PRE-FOUNDATION": nl("preFoundation"),
         "FOUNDATION": nl("foundation"),
         "UNDERGRADUATE": nl("undergraduate"),
         "POSTGRADUATE": nl("postgraduate"),
@@ -456,21 +454,6 @@ export default function Navbar() {
 
                                 <div className="navx-ddMenu">
                                     {dropdowns.about.map((x) => {
-                                        if (x === "PRE-FOUNDATION") {
-                                            return (
-                                                <button
-                                                    key={nL(x)}
-                                                    type="button"
-                                                    className="navx-ddAction"
-                                                    onClick={() => {
-                                                        closeAll();
-                                                        navigate("/admissions/pre-foundation");
-                                                    }}
-                                                >
-                                                    {nL(x)}
-                                                </button>
-                                            );
-                                        }
                                         if (x === "FOUNDATION") {
                                             return (
                                                 <button
@@ -1011,21 +994,6 @@ export default function Navbar() {
                             </summary>
                             <div className="navx-mDD">
                                 {dropdowns.about.map((x) => {
-                                    if (x === "PRE-FOUNDATION") {
-                                        return (
-                                            <button
-                                                key={nL(x)}
-                                                type="button"
-                                                className="navx-mDDbtn"
-                                                onClick={() => {
-                                                    setMobileOpen(false);
-                                                    navigate("/admissions/pre-foundation");
-                                                }}
-                                            >
-                                                {nL(x)}
-                                            </button>
-                                        );
-                                    }
                                     if (x === "FOUNDATION") {
                                         return (
                                             <button

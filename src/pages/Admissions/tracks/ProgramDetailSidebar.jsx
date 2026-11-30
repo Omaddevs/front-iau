@@ -32,7 +32,6 @@ export default function ProgramDetailSidebar({ activeId }) {
           ))}
         </ul>
         <ul className="sidebar-links pd-other-links">
-          <li><Link to="/admissions/pre-foundation">{t("admissions.pages.preFoundation")}</Link></li>
           <li><Link to="/admissions/foundation">{t("admissions.pages.foundation")}</Link></li>
           <li><Link to="/admissions/postgraduate">{t("admissions.pages.postgraduate")}</Link></li>
           <li><Link to="/admissions/phd">{t("admissions.pages.phd")}</Link></li>

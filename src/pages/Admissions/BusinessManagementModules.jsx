@@ -153,9 +153,6 @@ export default function BusinessManagementModules() {
                               <h3>{t("admissionsExtra.sidebarTitle")}</h3>
                               <ul className="sidebar-links">
                                    <li>
-                                        <Link to="/admissions/pre-foundation" className="active-link">{t("admissions.pages.preFoundation")}</Link>
-                                   </li>
-                                   <li>
                                         <Link to="/admissions/foundation">{t("admissions.pages.foundation")}</Link>
                                    </li>
                                    <li>

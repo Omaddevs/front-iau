@@ -118,9 +118,6 @@ export default function Postgraduate() {
                               <h3>{t("admissionsExtra.sidebarTitle")}</h3>
                               <ul className="sidebar-links">
                                    <li>
-                                        <Link to="/admissions/pre-foundation">{t("admissions.pages.preFoundation")}</Link>
-                                   </li>
-                                   <li>
                                         <Link to="/admissions/foundation">{t("admissions.pages.foundation")}</Link>
                                    </li>
                                    <li>
