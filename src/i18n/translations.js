@@ -800,6 +800,9 @@ export const translations = {
       back: "← Back to events",
       upcoming: "Upcoming",
       previous: "Previous",
+      date: "Date",
+      time: "Time",
+      location: "Location",
     },
 
     // ── Festivals ─────────────────────────────────────────────
@@ -1971,6 +1974,9 @@ export const translations = {
       back: "← Tadbirlarga qaytish",
       upcoming: "Kelgusi",
       previous: "O'tgan",
+      date: "Sana",
+      time: "Vaqt",
+      location: "Manzil",
     },
 
     festivals: {
@@ -3127,6 +3133,9 @@ export const translations = {
       back: "← Назад к мероприятиям",
       upcoming: "Предстоящие",
       previous: "Прошедшие",
+      date: "Дата",
+      time: "Время",
+      location: "Место",
     },
 
     festivals: {

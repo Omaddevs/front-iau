@@ -10,6 +10,8 @@ import {
   IoShareSocialOutline,
 } from "react-icons/io5";
 import { fetchEventDetail } from "../../api/eventsApi";
+import Markdown from "../../components/Markdown";
+import "../News/NewsDetail.css";
 import "./EventDetail.css";
 import { useLanguage } from "../../i18n/LanguageContext";
 
@@ -87,21 +89,11 @@ export default function EventDetail() {
 
           {!loading && !error && event && (
             <>
-              {/* Meta bar */}
-              <div className="nd-meta">
-                <div className="nd-meta-group">
-                  <span className="nd-meta-item">
-                    <IoCalendarOutline /> {dateLabel}
-                  </span>
-                  {event.time && (
-                    <span className="nd-meta-item">
-                      <IoTimeOutline /> {event.time}
-                    </span>
-                  )}
-                  <span className="nd-meta-item">
-                    <IoLocationOutline /> {event.location}
-                  </span>
-                </div>
+              {/* Status + share */}
+              <div className="nd-meta ed-meta">
+                <span className={`ed-badge ${event.is_upcoming ? "ed-badge--upcoming" : "ed-badge--past"}`}>
+                  {event.is_upcoming ? t("common.upcomingEvents") : t("common.previousEvents")}
+                </span>
                 <button className="nd-share" onClick={handleShare}>
                   <IoShareSocialOutline /> {t("common.share")}
                 </button>
@@ -118,37 +110,40 @@ export default function EventDetail() {
 
               {/* Info card */}
               <div className="ed-info-card">
-                <div className="ed-info-row">
-                  <div className="ed-info-item">
-                    <span className="ed-info-label"><IoCalendarOutline /> {t("contact.workingHours").split(":")[0]}</span>
+                <div className="ed-info-item">
+                  <span className="ed-info-icon"><IoCalendarOutline /></span>
+                  <div>
+                    <span className="ed-info-label">{t("eventsPage.date")}</span>
                     <span className="ed-info-value">{dateLabel}</span>
                   </div>
-                  {event.time && (
-                    <div className="ed-info-item">
-                      <span className="ed-info-label"><IoTimeOutline /></span>
+                </div>
+                {event.time && (
+                  <div className="ed-info-item">
+                    <span className="ed-info-icon"><IoTimeOutline /></span>
+                    <div>
+                      <span className="ed-info-label">{t("eventsPage.time")}</span>
                       <span className="ed-info-value">{event.time}</span>
                     </div>
-                  )}
-                  <div className="ed-info-item">
-                    <span className="ed-info-label"><IoLocationOutline /></span>
-                    <span className="ed-info-value">{event.location}</span>
                   </div>
+                )}
+                {event.location && (
                   <div className="ed-info-item">
-                    <span className="ed-info-label"></span>
-                    <span className={`ed-badge ${event.is_upcoming ? "ed-badge--upcoming" : "ed-badge--past"}`}>
-                      {event.is_upcoming ? t("common.upcomingEvents") : t("common.previousEvents")}
-                    </span>
+                    <span className="ed-info-icon"><IoLocationOutline /></span>
+                    <div>
+                      <span className="ed-info-label">{t("eventsPage.location")}</span>
+                      <span className="ed-info-value">{event.location}</span>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Description */}
               {event.description && (
-                <div className="nd-article">
-                  {event.description.split(/\n\n|\r\n\r\n/).map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
+                <Markdown
+                  className="nd-article ed-article"
+                  text={event.description}
+                  skipHeading={event.title}
+                />
               )}
 
               {!event.description && (
