@@ -1,14 +1,38 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { IoChevronForwardOutline } from "react-icons/io5";
 import "./DepartmentCard.css";
 import { useLanguage } from "../../i18n/LanguageContext";
 
-const AVATAR_FALLBACK = "https://placehold.co/80x80/e2e8f0/94a3b8?text=IAU";
+const PREVIEW_SIZE = 4;
+
+function initials(name = "") {
+  const parts = name.replace(/^(dr|prof)\.?\s+/i, "").trim().split(/\s+/);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "IAU";
+}
+
+function Avatar({ member, index }) {
+  const [failed, setFailed] = useState(false);
+  const src = member.photo_src || member.photoUrl;
+
+  return (
+    <span className="sdc-avatar" style={{ zIndex: PREVIEW_SIZE - index }} title={member.name}>
+      {src && !failed ? (
+        <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />
+      ) : (
+        <span className="sdc-avatar__initials">{initials(member.name)}</span>
+      )}
+    </span>
+  );
+}
 
 export default function DepartmentCard({ department }) {
   const { t } = useLanguage();
-  const preview = (department.members || []).slice(0, 5);
-  const linkId  = department.slug || department.id;
+  const members = department.preview_members || department.members || [];
+  const preview = members.slice(0, PREVIEW_SIZE);
+  const total = department.member_count ?? members.length;
+  const extra = Math.max(0, total - preview.length);
+  const linkId = department.slug || department.id;
 
   return (
     <article className="sdc-card">
@@ -18,20 +42,14 @@ export default function DepartmentCard({ department }) {
 
         <div className="sdc-bottom">
           <div className="sdc-avatars" aria-hidden="true">
-            {preview.map((member) => (
-              <img
-                key={member.name}
-                src={member.photo_src || member.photoUrl || AVATAR_FALLBACK}
-                alt=""
-                className="sdc-avatar"
-                loading="lazy"
-                onError={(e) => { e.target.src = AVATAR_FALLBACK; }}
-              />
+            {preview.map((member, i) => (
+              <Avatar key={member.id ?? member.name} member={member} index={i} />
             ))}
+            {extra > 0 && <span className="sdc-avatar sdc-avatar--more">+{extra}</span>}
           </div>
 
-          <span className="sdc-more">
-            {t("common.seeMore")} <IoChevronForwardOutline />
+          <span className="sdc-more" title={t("common.seeMore")}>
+            <IoChevronForwardOutline aria-hidden="true" />
           </span>
         </div>
       </Link>
