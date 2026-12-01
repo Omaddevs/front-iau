@@ -1,25 +1,18 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, useParams, useLocation } from "react-router-dom";
-import { useLanguage } from "../../i18n/LanguageContext";
+import { Navigate, useParams } from "react-router-dom";
 import StaffCard from "../../components/staff/StaffCard";
+import StaffSideMenu from "../../components/staff/StaffSideMenu";
+import InnerContactCard from "../../components/InnerContactCard";
 import { fetchDepartment } from "../../api/staffApi";
 import "./DepartmentCommunity.css";
 
 export default function DepartmentCommunity() {
   const { deptId } = useParams();
-  const location   = useLocation();
-  const { t } = useLanguage();
 
   const [department, setDepartment] = useState(null);
   const [loading, setLoading]       = useState(true);
   const [notFound, setNotFound]     = useState(false);
 
-  const teamMenu = [
-    { label: t("dept.universityStaff"),   href: "/staff" },
-    { label: t("dept.academicCommunity"), href: "/staff/rectorate" },
-    { label: t("dept.otherOrgs"),         href: "/staff/deans" },
-    { label: t("dept.universityStructure"),href: "/staff/heads" },
-  ];
 
   useEffect(() => {
     setLoading(true);
@@ -63,19 +56,8 @@ export default function DepartmentCommunity() {
             </section>
 
             <aside className="dcp-side">
-              <div className="dcp-sideCard">
-                <h2 className="dcp-sideTitle">{t("dept.ourTeam")}</h2>
-                {teamMenu.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={item.href}
-                    className={`dcp-sideLink ${location.pathname === item.href ? "is-active" : ""}`}
-                  >
-                    <span className="dcp-sideMark" />
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
+              <StaffSideMenu prefix="dcp" />
+              <InnerContactCard />
             </aside>
           </div>
         </div>

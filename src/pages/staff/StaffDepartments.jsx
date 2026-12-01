@@ -1,24 +1,18 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import DepartmentCard from "../../components/staff/DepartmentCard";
+import StaffSideMenu from "../../components/staff/StaffSideMenu";
 import { fetchDepartments } from "../../api/staffApi";
 import "./StaffDepartments.css";
 import InnerContactCard from "../../components/InnerContactCard";
 
 export default function StaffDepartments() {
-  const location = useLocation();
   const { t } = useLanguage();
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading]         = useState(true);
   const [error, setError]             = useState(null);
 
-  const teamMenu = [
-    { label: t("dept.universityStaff"),    href: "/staff" },
-    { label: t("dept.academicCommunity"),  href: "/staff/rectorate" },
-    { label: t("dept.otherOrgs"),          href: "/staff/deans" },
-    { label: t("dept.universityStructure"),href: "/staff/heads" },
-  ];
 
   useEffect(() => {
     fetchDepartments()
@@ -66,19 +60,7 @@ export default function StaffDepartments() {
             </section>
 
             <aside className="sdp-side">
-              <div className="sdp-sideCard">
-                <h2 className="sdp-sideTitle">{t("dept.ourTeam")}</h2>
-                {teamMenu.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={item.href}
-                    className={`sdp-sideLink ${location.pathname === item.href ? "is-active" : ""}`}
-                  >
-                    <span className="sdp-sideMark" />
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
+              <StaffSideMenu prefix="sdp" departments={loading || error ? undefined : departments} />
               <InnerContactCard />
             </aside>
           </div>

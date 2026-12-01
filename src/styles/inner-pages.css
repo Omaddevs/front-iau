@@ -241,7 +241,7 @@ html body .summary-content {
 }
 
 /* ─── SIDEBAR CARDS ───────────────────────────────────────────────── */
-html body :is(.ac-sidebar-box, .sc-sidebar-box, .vac-sideCard, .sdp-sideCard) {
+html body :is(.ac-sidebar-box, .sc-sidebar-box, .vac-sideCard, .sdp-sideCard, .dcp-sideCard) {
   box-sizing: border-box;
   background: #fff;
   border: 1px solid var(--ip-line);
@@ -251,7 +251,7 @@ html body :is(.ac-sidebar-box, .sc-sidebar-box, .vac-sideCard, .sdp-sideCard) {
   box-shadow: var(--ip-shadow);
 }
 
-html body :is(.ac-sidebar-box > h3, .sc-sidebar-title, .vac-sideCard > h2, .sdp-sideTitle) {
+html body :is(.ac-sidebar-box > h3, .sc-sidebar-title, .vac-sideCard > h2, .sdp-sideTitle, .dcp-sideTitle) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -297,7 +297,7 @@ html body :is(.ac-sidebar-links, .sc-sidebar-menu) li::after {
   content: none;
 }
 
-html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink) {
+html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink, .dcp-sideLink) {
   position: relative;
   display: flex;
   align-items: center;
@@ -316,23 +316,23 @@ html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideL
   transition: background 0.2s, color 0.2s;
 }
 
-html body :is(.vac-sideLink, .sdp-sideLink) {
+html body :is(.vac-sideLink, .sdp-sideLink, .dcp-sideLink) {
   border-bottom: 1px solid var(--ip-line);
 }
 
-html body :is(.vac-sideLink, .sdp-sideLink):last-child {
+html body :is(.vac-sideLink, .sdp-sideLink, .dcp-sideLink):last-child {
   border-bottom: none;
 }
 
-html body :is(.vac-sideMark, .sdp-sideMark) {
+html body :is(.vac-sideMark, .sdp-sideMark, .dcp-sideMark) {
   display: none;
 }
 
-html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink)::before {
+html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink, .dcp-sideLink)::before {
   content: none;
 }
 
-html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink)::after {
+html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink, .dcp-sideLink)::after {
   content: "›";
   flex-shrink: 0;
   font-size: 20px;
@@ -341,17 +341,17 @@ html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideL
   transition: transform 0.2s, color 0.2s;
 }
 
-html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink):hover {
+html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink, .dcp-sideLink):hover {
   background: #f6f9fd;
   color: var(--ip-blue);
 }
 
-html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink):hover::after {
+html body :is(.ac-sidebar-links a, .sc-sidebar-menu a, .vac-sideLink, .sdp-sideLink, .dcp-sideLink):hover::after {
   color: var(--ip-blue);
   transform: translateX(3px);
 }
 
-html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-sideLink.is-active, .sdp-sideLink.is-active) {
+html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-sideLink.is-active, .sdp-sideLink.is-active, .dcp-sideLink.is-active) {
   margin: 0;
   padding: 14px 22px;
   border: none;
@@ -361,7 +361,7 @@ html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-s
   font-weight: 700;
 }
 
-html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-sideLink.is-active, .sdp-sideLink.is-active)::before {
+html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-sideLink.is-active, .sdp-sideLink.is-active, .dcp-sideLink.is-active)::before {
   content: "";
   position: absolute;
   left: 0;
@@ -373,11 +373,11 @@ html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-s
   background: var(--ip-grad);
 }
 
-html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-sideLink.is-active, .sdp-sideLink.is-active)::after {
+html body :is(.ac-sidebar-links a.active, .sc-sidebar-menu li.active > a, .vac-sideLink.is-active, .sdp-sideLink.is-active, .dcp-sideLink.is-active)::after {
   color: var(--ip-blue);
 }
 
-html body :is(.ac-sidebar, .sc-sidebar, .vac-side, .sdp-side) {
+html body :is(.ac-sidebar, .sc-sidebar, .vac-side, .sdp-side, .dcp-side) {
   display: flex;
   flex-direction: column;
   gap: 20px;
