@@ -27,6 +27,10 @@ import { linkify } from "../../utils/linkify";
 import Markdown from "../../components/Markdown";
 import InnerContactCard from "../../components/InnerContactCard";
 
+// University channels (footer buttons link here; the copy button copies this news URL)
+const IAU_TELEGRAM = "https://t.me/iau_uz";
+const IAU_FACEBOOK = "https://www.facebook.com/iau.uz";
+
 const PLACEHOLDER_IMG = "https://placehold.co/800x450/1a6b3a/ffffff?text=IAU+News";
 
 export default function NewsDetail() {
@@ -70,13 +74,33 @@ export default function NewsDetail() {
   }, [news]);
 
   const pageUrl = typeof window !== "undefined" ? window.location.href : "";
+  // Copies this news page's own URL so it can be sent to someone.
   const copyLink = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(pageUrl);
+      ok = true;
+    } catch {
+      // Fallback for browsers that block the Clipboard API
+      const area = document.createElement("textarea");
+      area.value = pageUrl;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      area.remove();
+    }
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      alert(t("common.linkCopied"));
+    } else {
+      window.prompt(t("common.share"), pageUrl);
     }
   };
 
@@ -252,19 +276,21 @@ export default function NewsDetail() {
                   <div className="nd-share-row">
                     <a
                       className="nd-share-btn"
-                      href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(news.title || "")}`}
+                      href={IAU_TELEGRAM}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Telegram"
+                      aria-label="IAU Telegram"
+                      title="IAU Telegram"
                     >
                       <IoPaperPlaneOutline />
                     </a>
                     <a
                       className="nd-share-btn"
-                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
+                      href={IAU_FACEBOOK}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Facebook"
+                      aria-label="IAU Facebook"
+                      title="IAU Facebook"
                     >
                       <IoLogoFacebook />
                     </a>
@@ -273,7 +299,7 @@ export default function NewsDetail() {
                       className={`nd-share-btn ${copied ? "is-done" : ""}`}
                       onClick={copyLink}
                       aria-label={t("common.linkCopied")}
-                      title={copied ? t("common.linkCopied") : undefined}
+                      title={copied ? t("common.linkCopied") : t("common.share")}
                     >
                       {copied ? <IoCheckmarkOutline /> : <IoLinkOutline />}
                     </button>
