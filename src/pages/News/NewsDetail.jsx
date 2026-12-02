@@ -14,12 +14,18 @@ import {
   IoChevronForwardOutline,
   IoDownloadOutline,
   IoOpenOutline,
+  IoArrowBackOutline,
+  IoLinkOutline,
+  IoPaperPlaneOutline,
+  IoLogoFacebook,
+  IoCheckmarkOutline,
 } from "react-icons/io5";
 
 import "./NewsDetail.css";
 import { fetchNewsDetail } from "../../api/newsApi";
 import { linkify } from "../../utils/linkify";
 import Markdown from "../../components/Markdown";
+import InnerContactCard from "../../components/InnerContactCard";
 
 const PLACEHOLDER_IMG = "https://placehold.co/800x450/1a6b3a/ffffff?text=IAU+News";
 
@@ -29,6 +35,8 @@ export default function NewsDetail() {
   const [news, setNews]       = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(null);
+  const [copied, setCopied]   = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -42,6 +50,35 @@ export default function NewsDetail() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [id]);
+
+  // Reading progress bar
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [news]);
+
+  const pageUrl = typeof window !== "undefined" ? window.location.href : "";
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      alert(t("common.linkCopied"));
+    }
+  };
 
   const handleShare = () => {
     if (navigator.share) {
@@ -67,6 +104,7 @@ export default function NewsDetail() {
 
   return (
     <div className="nd-page">
+      <div className="nd-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
 
       {/* ── HERO ─────────────────────────────────── */}
       <div className="nd-hero">
@@ -105,104 +143,144 @@ export default function NewsDetail() {
           )}
 
           {!loading && !error && news && (
-            <>
+            <article className="nd-card">
               {/* Meta row */}
-              <div className="nd-meta">
-                <div className="nd-meta-group">
-                  <span className="nd-meta-item">
+              <header className="nd-card-head">
+                <div className="nd-chips">
+                  <span className="nd-chip">
                     <IoCalendarOutline /> {news.date}
                   </span>
-                  <span className="nd-meta-item">
+                  <span className="nd-chip">
                     <IoEyeOutline /> {news.views}
                   </span>
+                  {(news.categories || []).map((c) => (
+                    <span key={c.id ?? c.name} className="nd-chip nd-chip--cat">{c.name}</span>
+                  ))}
                 </div>
                 <button className="nd-share" onClick={handleShare}>
                   <IoShareSocialOutline /> {t("common.share")}
                 </button>
-              </div>
+              </header>
 
-              {/* Cover image */}
-              <div className="nd-cover">
+              {/* Cover image: shown whole (posters are often tall) */}
+              <figure className="nd-cover">
                 <img
                   src={coverImg}
                   alt={news.title}
                   onError={(e) => { e.target.src = PLACEHOLDER_IMG; }}
                 />
-              </div>
+              </figure>
 
-              {/* Article body */}
-              {news.body?.trim()
-                ? <Markdown className="nd-article" text={news.body} skipHeading={news.title} />
-                : <div className="nd-article"><p>{linkify(news.text, "t")}</p></div>}
+              <div className="nd-card-body">
+                {/* Article body */}
+                {news.body?.trim()
+                  ? <Markdown className="nd-article nd-prose" text={news.body} skipHeading={news.title} />
+                  : <div className="nd-article nd-prose"><p>{linkify(news.text, "t")}</p></div>}
 
-              {/* Optional CTA: file download or external link from admin */}
-              {news.button_text && news.button_url && (
-                <div className="nd-cta">
-                  <a
-                    className="nd-cta-btn"
-                    href={news.button_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download={
-                      String(news.button_url).includes("button-download")
-                        ? true
-                        : undefined
-                    }
-                  >
-                    {String(news.button_url).includes("button-download")
-                      ? <IoDownloadOutline />
-                      : <IoOpenOutline />}
-                    {news.button_text}
-                  </a>
-                </div>
-              )}
-
-              {/* Gallery */}
-              {uniqueGalleryImages.length > 0 && (
-                <div className="nd-gallery">
-                  {uniqueGalleryImages.length > 4 ? (
-                    <Swiper
-                      modules={[Pagination, Autoplay]}
-                      pagination={{ clickable: true }}
-                      autoplay={{ delay: 3200, disableOnInteraction: false }}
-                      spaceBetween={12}
-                      slidesPerView={1}
-                      breakpoints={{
-                        480: { slidesPerView: 2 },
-                        768: { slidesPerView: 3 },
-                        1024: { slidesPerView: 4 },
-                      }}
-                      loop
-                      className="nd-gallery-swiper"
+                {/* Optional CTA: file download or external link from admin */}
+                {news.button_text && news.button_url && (
+                  <div className="nd-cta">
+                    <a
+                      className="nd-cta-btn"
+                      href={news.button_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={
+                        String(news.button_url).includes("button-download")
+                          ? true
+                          : undefined
+                      }
                     >
-                      {uniqueGalleryImages.map((item, i) => (
-                        <SwiperSlide key={i}>
-                          <div className="nd-gallery-thumb">
+                      {String(news.button_url).includes("button-download")
+                        ? <IoDownloadOutline />
+                        : <IoOpenOutline />}
+                      {news.button_text}
+                    </a>
+                  </div>
+                )}
+
+                {/* Gallery */}
+                {uniqueGalleryImages.length > 0 && (
+                  <div className="nd-gallery">
+                    {uniqueGalleryImages.length > 4 ? (
+                      <Swiper
+                        modules={[Pagination, Autoplay]}
+                        pagination={{ clickable: true }}
+                        autoplay={{ delay: 3200, disableOnInteraction: false }}
+                        spaceBetween={12}
+                        slidesPerView={1}
+                        breakpoints={{
+                          480: { slidesPerView: 2 },
+                          768: { slidesPerView: 3 },
+                        }}
+                        loop
+                        className="nd-gallery-swiper"
+                      >
+                        {uniqueGalleryImages.map((item, i) => (
+                          <SwiperSlide key={i}>
+                            <div className="nd-gallery-thumb">
+                              <img
+                                src={item.image}
+                                alt={item.caption || ""}
+                                onError={(e) => { e.target.src = PLACEHOLDER_IMG; }}
+                              />
+                            </div>
+                          </SwiperSlide>
+                        ))}
+                      </Swiper>
+                    ) : (
+                      <div className="nd-gallery-grid">
+                        {uniqueGalleryImages.map((item, i) => (
+                          <div className="nd-gallery-thumb" key={i}>
                             <img
                               src={item.image}
                               alt={item.caption || ""}
                               onError={(e) => { e.target.src = PLACEHOLDER_IMG; }}
                             />
                           </div>
-                        </SwiperSlide>
-                      ))}
-                    </Swiper>
-                  ) : (
-                    <div className="nd-gallery-grid">
-                      {uniqueGalleryImages.map((item, i) => (
-                        <div className="nd-gallery-thumb" key={i}>
-                          <img
-                            src={item.image}
-                            alt={item.caption || ""}
-                            onError={(e) => { e.target.src = PLACEHOLDER_IMG; }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-            </>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Footer: back + share */}
+                <footer className="nd-foot">
+                  <Link to="/latest-news" className="nd-back">
+                    <IoArrowBackOutline /> {t("common.backToNews").replace(/^←\s*/, "")}
+                  </Link>
+                  <div className="nd-share-row">
+                    <a
+                      className="nd-share-btn"
+                      href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(news.title || "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Telegram"
+                    >
+                      <IoPaperPlaneOutline />
+                    </a>
+                    <a
+                      className="nd-share-btn"
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Facebook"
+                    >
+                      <IoLogoFacebook />
+                    </a>
+                    <button
+                      type="button"
+                      className={`nd-share-btn ${copied ? "is-done" : ""}`}
+                      onClick={copyLink}
+                      aria-label={t("common.linkCopied")}
+                      title={copied ? t("common.linkCopied") : undefined}
+                    >
+                      {copied ? <IoCheckmarkOutline /> : <IoLinkOutline />}
+                    </button>
+                  </div>
+                </footer>
+              </div>
+            </article>
           )}
 
           {!loading && !error && !news && (
@@ -248,6 +326,7 @@ export default function NewsDetail() {
               })}
             </ul>
           </div>
+          <InnerContactCard />
         </aside>
       </div>
     </div>

@@ -93,11 +93,12 @@ export default function Markdown({ text, skipHeading, headingOffset = 1, classNa
   flushPara();
   flushList();
 
-  if (
-    skipHeading &&
-    blocks[0]?.type === "h" &&
-    blocks[0].text.toLowerCase() === String(skipHeading).trim().toLowerCase()
-  ) {
+  // Admins often repeat the page title as the first line (as a heading or plain text).
+  const norm = (v) => String(v).replace(/[*_#\s]+/g, " ").trim().toLowerCase();
+  const first = blocks[0];
+  const firstText =
+    first?.type === "h" ? first.text : first?.type === "p" && first.lines.length === 1 ? first.lines[0] : null;
+  if (skipHeading && firstText !== null && norm(firstText) === norm(skipHeading)) {
     blocks.shift();
   }
 
