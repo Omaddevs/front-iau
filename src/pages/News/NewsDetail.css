@@ -655,3 +655,17 @@
   color: #1a6b3a;
   text-decoration: underline;
 }
+/* Links written in the admin body text (see utils/linkify.jsx) */
+.nd-article a {
+  color: #2f6bb8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.nd-article a:hover {
+  color: #1eb894;
+}

@@ -18,6 +18,7 @@ import {
 
 import "./NewsDetail.css";
 import { fetchNewsDetail } from "../../api/newsApi";
+import { linkify } from "../../utils/linkify";
 
 const PLACEHOLDER_IMG = "https://placehold.co/800x450/1a6b3a/ffffff?text=IAU+News";
 
@@ -138,9 +139,9 @@ export default function NewsDetail() {
               <div className="nd-article">
                 {bodyParagraphs.length > 0
                   ? bodyParagraphs.map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
+                      <p key={i}>{linkify(paragraph, `p${i}`)}</p>
                     ))
-                  : <p>{news.text}</p>
+                  : <p>{linkify(news.text, "t")}</p>
                 }
               </div>
 

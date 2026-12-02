@@ -2,6 +2,8 @@
 // Supports: # headings, - / * / 1. lists, paragraphs, line breaks,
 // **bold**, *italic*, [link](url) (http(s), mailto, tel and site-relative only).
 
+import { linkify } from "../utils/linkify";
+
 const SAFE_URL = /^(https?:\/\/|mailto:|tel:|\/(?!\/))/i;
 const INLINE = /(\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*|\[([^\]]+)\]\(([^)\s]+)\))/g;
 
@@ -11,7 +13,7 @@ function renderInline(text, keyPrefix) {
   let m;
   INLINE.lastIndex = 0;
   while ((m = INLINE.exec(text)) !== null) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(...linkify(text.slice(last, m.index), `${keyPrefix}-t${last}`));
     const key = `${keyPrefix}-${m.index}`;
     if (m[2] !== undefined) {
       out.push(<strong key={key}>{m[2]}</strong>);
@@ -29,7 +31,7 @@ function renderInline(text, keyPrefix) {
     }
     last = m.index + m[0].length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(...linkify(text.slice(last), `${keyPrefix}-t${last}`));
   return out;
 }
 
