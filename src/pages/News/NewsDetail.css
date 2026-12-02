@@ -669,3 +669,36 @@
 .nd-article a:hover {
   color: #1eb894;
 }
+
+/* Markdown written in the admin body (headings, lists, bold) */
+.nd-article h2,
+.nd-article h3,
+.nd-article h4 {
+  margin: 28px 0 12px;
+  color: #13233a;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.nd-article > :first-child {
+  margin-top: 0;
+}
+
+.nd-article h2 { font-size: 1.45em; }
+.nd-article h3 { font-size: 1.25em; }
+.nd-article h4 { font-size: 1.1em; }
+
+.nd-article strong {
+  color: #13233a;
+  font-weight: 800;
+}
+
+.nd-article ul,
+.nd-article ol {
+  margin: 0 0 16px;
+  padding-left: 1.4em;
+}
+
+.nd-article li {
+  margin-bottom: 6px;
+}

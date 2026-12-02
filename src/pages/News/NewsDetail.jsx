@@ -19,6 +19,7 @@ import {
 import "./NewsDetail.css";
 import { fetchNewsDetail } from "../../api/newsApi";
 import { linkify } from "../../utils/linkify";
+import Markdown from "../../components/Markdown";
 
 const PLACEHOLDER_IMG = "https://placehold.co/800x450/1a6b3a/ffffff?text=IAU+News";
 
@@ -63,12 +64,6 @@ export default function NewsDetail() {
           uniqueGalleryImages.push(typeof img === 'string' ? { image: url } : img);
       }
   });
-
-  // Split body by newlines, filter empty paragraphs
-  const bodyParagraphs = (news?.body || "")
-    .split(/\n\n|\r\n\r\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
 
   return (
     <div className="nd-page">
@@ -136,14 +131,9 @@ export default function NewsDetail() {
               </div>
 
               {/* Article body */}
-              <div className="nd-article">
-                {bodyParagraphs.length > 0
-                  ? bodyParagraphs.map((paragraph, i) => (
-                      <p key={i}>{linkify(paragraph, `p${i}`)}</p>
-                    ))
-                  : <p>{linkify(news.text, "t")}</p>
-                }
-              </div>
+              {news.body?.trim()
+                ? <Markdown className="nd-article" text={news.body} skipHeading={news.title} />
+                : <div className="nd-article"><p>{linkify(news.text, "t")}</p></div>}
 
               {/* Optional CTA: file download or external link from admin */}
               {news.button_text && news.button_url && (
