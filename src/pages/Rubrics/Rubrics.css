@@ -50,7 +50,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--ip-max, 1600px);
   margin: 0 auto;
   padding: 160px 32px 52px;
   color: #fff;
@@ -124,7 +124,7 @@
 
 /* ─── LIST LAYOUT ──────────────────────────────────── */
 .rb-container {
-  max-width: 1280px;
+  max-width: var(--ip-max, 1600px);
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -490,7 +490,7 @@
 
 /* ─── DETAIL ───────────────────────────────────────── */
 .rb-detail {
-  max-width: 1280px;
+  max-width: var(--ip-max, 1600px);
   margin: 0 auto;
   padding: 40px 32px 0;
   display: grid;

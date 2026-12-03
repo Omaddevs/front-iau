@@ -731,13 +731,13 @@
   pointer-events: none;
 }
 
-/* Layout: same 1320px column as other inner pages */
+/* Layout: same column as other inner pages */
 .nd-page .nd-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   gap: 32px;
   align-items: start;
-  max-width: 1320px;
+  max-width: var(--ip-max, 1600px);
   margin: 0 auto;
   padding: 40px 40px 96px;
 }

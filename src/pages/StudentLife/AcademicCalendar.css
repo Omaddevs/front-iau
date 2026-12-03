@@ -76,7 +76,7 @@
 
 /* Container */
 .ac-container {
-  width: min(1200px, 100%);
+  width: min(var(--ip-max, 1600px), 100%);
   margin: 32px auto 0;
   padding: 0 40px;
   display: flex;
