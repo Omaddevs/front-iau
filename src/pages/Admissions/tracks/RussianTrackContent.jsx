@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { IoBookOutline, IoInformationCircleOutline } from "react-icons/io5";
 import { useLanguage } from "../../../i18n/LanguageContext";
+import ProgramTimeline from "../../../components/ProgramTimeline";
 import agriImg from "../../../iau-images/3.png";
 import businessImg from "../../../iau-images/4.png";
 import image5 from "../../../iau-images/5.png";
@@ -30,35 +30,16 @@ export default function RussianTrackContent() {
             <p>{copy("introText")}</p>
           </div>
 
-          <div className="ug-programs ug-programs--russian">
-            <h2>{copy("programsTitle")}</h2>
-            <div className="ug-table-head">
-              <span>{copy("colProgram")}</span>
-              <span>{copy("colDuration")}</span>
-              <span>{copy("colDegree")}</span>
-              <span>{copy("colAction")}</span>
-            </div>
-            <div className="ug-table-rows">
-              {UNDERGRADUATE_PROGRAMS.map((program) => (
-                <article key={program.titleKey} className="ug-table-row">
-                  <div className="ug-table-program">
-                    <div className="ug-table-thumb">
-                      <img
-                        src={PROGRAM_IMAGES[program.imgKey]}
-                        alt={t(`admissions.pages.${program.titleKey}`)}
-                      />
-                    </div>
-                    <h3>{t(`admissions.pages.${program.titleKey}`)}</h3>
-                  </div>
-                  <div className="ug-table-cell">{copy("durationValue")}</div>
-                  <div className="ug-table-cell">{copy("degreeValue")}</div>
-                  <Link to={withTrackQuery(program.link, TRACK_ID)} className="ug-table-link">
-                    {copy("colAction")} →
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
+          <ProgramTimeline
+            title={copy("programsTitle")}
+            items={UNDERGRADUATE_PROGRAMS.map((program) => ({
+              key: program.titleKey,
+              img: PROGRAM_IMAGES[program.imgKey],
+              title: t(`admissions.pages.${program.titleKey}`),
+              tag: copy("stat2Value"),
+              link: withTrackQuery(program.link, TRACK_ID),
+            }))}
+          />
 
           <div className="ug-note ug-note--russian">
             <IoInformationCircleOutline />

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./AdmissionsShared.css";
 import AdmissionsBreadcrumbs from "./AdmissionsBreadcrumbs";
 import AdmissionsContactCard from "./AdmissionsContactCard";
+import ProgramTimeline from "../../components/ProgramTimeline";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import heroImg from "../../images/campus.PNG";
@@ -60,31 +61,12 @@ export default function Foundation() {
                          <div className="tab-content-box foundation-content">
                               {activeTab === "courseContent" && (
                                    <div className="content-pane fade-in">
-                                        <div className="modules-grid">
-                                             <div className="module-card">
-                                                  <div className="module-img-box">
-                                                       <img src={agriImg} alt="Agriculture Modules" />
-                                                       <div className="module-strip blue"></div>
-                                                  </div>
-                                                  <div className="module-info">
-                                                       <h4>{t("admissionsExtra.breadAgri")}</h4>
-                                                       <hr className="module-divider" />
-                                                       <Link to="/admissions/agriculture" className="module-link" style={{ textDecoration: 'none' }}>{t("common.seeMore")} →</Link>
-                                                  </div>
-                                             </div>
-
-                                             <div className="module-card">
-                                                  <div className="module-img-box">
-                                                       <img src={businessImg} alt="Business Management Modules" />
-                                                       <div className="module-strip solid-blue"></div>
-                                                  </div>
-                                                  <div className="module-info">
-                                                       <h4>{t("admissionsExtra.breadBusiness")}</h4>
-                                                       <hr className="module-divider" />
-                                                       <Link to="/admissions/business-management" className="module-link" style={{ textDecoration: 'none' }}>{t("common.seeMore")} →</Link>
-                                                  </div>
-                                             </div>
-                                        </div>
+                                        <ProgramTimeline
+                                             items={[
+                                                  { key: "agri", img: agriImg, title: t("admissionsExtra.breadAgri"), tag: t("admissions.pages.foundation"), link: "/admissions/agriculture" },
+                                                  { key: "business", img: businessImg, title: t("admissionsExtra.breadBusiness"), tag: t("admissions.pages.foundation"), link: "/admissions/business-management" },
+                                             ]}
+                                        />
                                    </div>
                               )}
 

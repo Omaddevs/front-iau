@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./AdmissionsShared.css";
 import AdmissionsBreadcrumbs from "./AdmissionsBreadcrumbs";
 import AdmissionsContactCard from "./AdmissionsContactCard";
+import ProgramTimeline from "../../components/ProgramTimeline";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import heroImg from "../../images/campus.PNG";
@@ -60,33 +61,12 @@ export default function Postgraduate() {
                          <div className="tab-content-box foundation-content">
                               {activeTab === "courseContent" && (
                                    <div className="content-pane fade-in">
-                                        <div className="modules-grid">
-                                             {/* Card 1 */}
-                                             <div className="module-card">
-                                                  <div className="module-img-box">
-                                                       <img src={image7} alt="MSc Sustainable Agriculture and Food Security" />
-                                                       <div className="module-strip blue"></div>
-                                                  </div>
-                                                  <div className="module-info">
-                                                       <h4>MSc Sustainable Agriculture and Food Security</h4>
-                                                       <hr className="module-divider" />
-                                                       <Link to="/admissions/msc-sustainable-agriculture" className="module-link" style={{ textDecoration: 'none' }}>{t("common.seeMore")} →</Link>
-                                                  </div>
-                                             </div>
-
-                                             {/* Card 2 */}
-                                             <div className="module-card">
-                                                  <div className="module-img-box">
-                                                       <img src={image8} alt="MSc Agri-Business Management" />
-                                                       <div className="module-strip solid-blue"></div>
-                                                  </div>
-                                                  <div className="module-info">
-                                                       <h4>MSc Agri-Business Management</h4>
-                                                       <hr className="module-divider" />
-                                                       <Link to="/admissions/msc-agri-business" className="module-link" style={{ textDecoration: 'none' }}>{t("common.seeMore")} →</Link>
-                                                  </div>
-                                             </div>
-                                        </div>
+                                        <ProgramTimeline
+                                             items={[
+                                                  { key: "msc-sa", img: image7, title: "MSc Sustainable Agriculture and Food Security", tag: "MSc", link: "/admissions/msc-sustainable-agriculture" },
+                                                  { key: "msc-ab", img: image8, title: "MSc Agri-Business Management", tag: "MSc", link: "/admissions/msc-agri-business" },
+                                             ]}
+                                        />
                                    </div>
                               )}
 

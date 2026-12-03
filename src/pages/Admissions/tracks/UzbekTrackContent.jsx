@@ -1,14 +1,15 @@
-import { Link } from "react-router-dom";
 import {
   IoLeafOutline,
   IoRibbonOutline,
   IoTrendingUpOutline,
 } from "react-icons/io5";
 import { useLanguage } from "../../../i18n/LanguageContext";
+import ProgramTimeline from "../../../components/ProgramTimeline";
 import agriImg from "../../../iau-images/3.png";
 import businessImg from "../../../iau-images/4.png";
 import image5 from "../../../iau-images/5.png";
 import image6 from "../../../iau-images/6.png";
+import biologyImg from "../../../iau-images/biology.png";
 import { UNDERGRADUATE_PROGRAMS, withTrackQuery } from "../undergraduateTracks";
 
 const TRACK_ID = "uzbek";
@@ -18,7 +19,15 @@ const PROGRAM_IMAGES = {
   business: businessImg,
   image5,
   image6,
+  biology: biologyImg,
 };
+
+// Uzbek-language track offers Biology instead of Agro-Logistics.
+const UZBEK_PROGRAMS = UNDERGRADUATE_PROGRAMS.map((program) =>
+  program.titleKey === "agroLogistics"
+    ? { titleKey: "biology", imgKey: "biology", link: null }
+    : program
+);
 
 export default function UzbekTrackContent() {
   const { t } = useLanguage();
@@ -62,31 +71,16 @@ export default function UzbekTrackContent() {
         ))}
       </div>
 
-      <div className="ug-programs ug-programs--uzbek">
-        <h2>{copy("programsTitle")}</h2>
-        <div className="ug-timeline">
-          {UNDERGRADUATE_PROGRAMS.map((program, index) => (
-            <article key={program.titleKey} className="ug-timeline-item">
-              <div className="ug-timeline-num">{String(index + 1).padStart(2, "0")}</div>
-              <div className="ug-timeline-card">
-                <div className="ug-timeline-img">
-                  <img
-                    src={PROGRAM_IMAGES[program.imgKey]}
-                    alt={t(`admissions.pages.${program.titleKey}`)}
-                  />
-                </div>
-                <div className="ug-timeline-body">
-                  <span className="ug-timeline-tag">{copy("stat2Value")}</span>
-                  <h3>{t(`admissions.pages.${program.titleKey}`)}</h3>
-                  <Link to={withTrackQuery(program.link, TRACK_ID)} className="ug-timeline-link">
-                    {t("common.seeMore")} →
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+      <ProgramTimeline
+        title={copy("programsTitle")}
+        items={UZBEK_PROGRAMS.map((program) => ({
+          key: program.titleKey,
+          img: PROGRAM_IMAGES[program.imgKey],
+          title: t(`admissions.pages.${program.titleKey}`),
+          tag: copy("stat2Value"),
+          link: program.link ? withTrackQuery(program.link, TRACK_ID) : null,
+        }))}
+      />
 
       <div className="applications-box ug-cta ug-cta--uzbek">
         <h3>{copy("ctaTitle")}</h3>
