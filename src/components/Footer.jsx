@@ -8,7 +8,6 @@ import {
   IoChevronForwardOutline,
 } from "react-icons/io5";
 import footerLogo from "../images/navbarLogo.PNG";
-import developedByLogo from "../images/fibertech.png";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
@@ -221,10 +220,6 @@ export default function Footer() {
           <span className="footx-copy">
             © {new Date().getFullYear()} {t("footer.copyright")}
           </span>
-          <div className="footx-devBy" aria-label="Developed by">
-            <span>{t("footer.developedBy")}</span>
-            <img src={developedByLogo} alt="Developer logo" className="footx-devLogo" />
-          </div>
         </motion.div>
       </motion.section>
     </motion.footer>
