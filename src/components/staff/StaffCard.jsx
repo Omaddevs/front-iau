@@ -9,6 +9,20 @@ const FALLBACK = "https://placehold.co/260x300/e2e8f0/94a3b8?text=IAU";
 const FALLBACK_EMAIL = "info@iau.uz";
 const FALLBACK_PHONE = "+998555170071";
 
+// Admins type one fact per line (e.g. "2002-2006 – ..."): show each line as
+// its own paragraph, but keep "- item" / "1. item" lines together as lists.
+const LIST_LINE = /^\s*([-*+]|\d+[.)])\s+/;
+function toParagraphs(text) {
+  const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+  return lines
+    .map((line, i) => {
+      const next = lines[i + 1];
+      const keepTight = next !== undefined && LIST_LINE.test(line) && LIST_LINE.test(next);
+      return keepTight || next === undefined ? line : `${line}\n`;
+    })
+    .join("\n");
+}
+
 function StaffInfoModal({ member, title, text, emptyText, closeLabel, onClose }) {
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") onClose(); };
@@ -34,13 +48,17 @@ function StaffInfoModal({ member, title, text, emptyText, closeLabel, onClose })
           <IoClose />
         </button>
         <div className="stc-modalHead">
-          <div className="stc-modalKicker">{title}</div>
+          <div className="stc-modalKicker">
+            <span className="stc-modalRule" aria-hidden="true" />
+            <span>{title}</span>
+            <span className="stc-modalRule stc-modalRule--end" aria-hidden="true" />
+          </div>
           <h3 className="stc-modalName">{member.name}</h3>
           {member.position && <div className="stc-modalPos">{member.position}</div>}
         </div>
         <div className="stc-modalBody">
           {text?.trim()
-            ? <Markdown text={text} />
+            ? <Markdown text={toParagraphs(text)} />
             : <p className="stc-modalEmpty">{emptyText}</p>}
         </div>
       </div>

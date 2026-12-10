@@ -126,83 +126,144 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(11, 18, 32, 0.55);
-  backdrop-filter: blur(2px);
+  background: rgba(11, 18, 32, 0.5);
 }
 
 .stc-modal {
   position: relative;
-  width: min(680px, 100%);
-  max-height: min(80vh, 760px);
+  width: min(940px, 100%);
+  max-height: min(86vh, 820px);
   display: flex;
   flex-direction: column;
   background: #fff;
-  border-radius: calc(var(--radius, 16px) + 2px);
-  box-shadow: 0 24px 60px rgba(11, 18, 32, 0.3);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(11, 18, 32, 0.28);
   overflow: hidden;
+  isolation: isolate;
+}
+
+/* faint concentric-ring watermark, bottom right */
+.stc-modal::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 22px,
+    rgba(37, 88, 145, 0.045) 22px 24px
+  );
+  pointer-events: none;
+  z-index: -1;
 }
 
 .stc-modalHead {
-  padding: 24px 56px 16px 24px;
-  border-bottom: 1px solid rgba(11, 18, 32, 0.08);
+  padding: 26px 56px 18px;
+  text-align: center;
 }
 
 .stc-modalKicker {
-  color: #0b3a8f;
-  font-size: 13px;
-  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #2b2f36;
+  font-size: 17px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+}
+
+/* two-tone rule: thin grey line with a thicker blue segment */
+.stc-modalRule {
+  position: relative;
+  flex: 0 0 auto;
+  width: 110px;
+  height: 1px;
+  background: rgba(11, 18, 32, 0.3);
+}
+
+.stc-modalRule::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 65%;
+  height: 3px;
+  border-radius: 2px;
+  background: #255891;
+}
+
+.stc-modalRule--end::before {
+  left: auto;
+  right: 0;
 }
 
 .stc-modalName {
-  margin: 6px 0 0;
-  color: var(--nav-ink, #0b1220);
-  font-size: 24px;
-  font-weight: 900;
-  line-height: 1.15;
+  margin: 34px 0 0;
+  color: #255891;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .stc-modalPos {
   margin-top: 6px;
-  color: color-mix(in srgb, var(--nav-ink, #0b1220) 65%, white);
+  color: color-mix(in srgb, var(--nav-ink, #0b1220) 55%, white);
   font-size: 14px;
   font-weight: 600;
 }
 
 .stc-modalBody {
-  padding: 18px 24px 24px;
+  padding: 4px 28px 28px;
   overflow-y: auto;
-  color: color-mix(in srgb, var(--nav-ink, #0b1220) 85%, white);
+  color: #4a4f57;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
+  text-align: justify;
+  hyphens: auto;
 }
 
-.stc-modalBody p { margin: 0 0 10px; }
-.stc-modalBody ul, .stc-modalBody ol { margin: 0 0 10px; padding-left: 22px; }
+.stc-modalBody p { margin: 0 0 12px; }
+.stc-modalBody ul, .stc-modalBody ol { margin: 0 0 12px; padding-left: 22px; text-align: left; }
+.stc-modalBody li { margin-bottom: 6px; }
+.stc-modalBody li::marker { color: #255891; }
+.stc-modalBody strong { color: #2b2f36; font-weight: 700; }
+.stc-modalBody h2, .stc-modalBody h3, .stc-modalBody h4 {
+  margin: 18px 0 10px;
+  color: #2b2f36;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .stc-modalEmpty {
-  color: color-mix(in srgb, var(--nav-ink, #0b1220) 55%, white);
+  text-align: center;
+  color: color-mix(in srgb, var(--nav-ink, #0b1220) 50%, white);
   font-style: italic;
 }
 
 .stc-modalClose {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
+  top: 16px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 50%;
-  background: rgba(11, 18, 32, 0.06);
-  color: var(--nav-ink, #0b1220);
-  font-size: 20px;
+  background: transparent;
+  color: #5a5f67;
+  font-size: 26px;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.stc-modalClose:hover { background: rgba(11, 18, 32, 0.12); }
+.stc-modalClose:hover { color: #255891; }
 
 @media (max-width: 760px) {
   .stc-card {
@@ -224,5 +285,22 @@
 
   .stc-name {
     font-size: 24px;
+  }
+
+  .stc-modalHead {
+    padding: 22px 44px 14px;
+  }
+
+  .stc-modalRule {
+    width: 44px;
+  }
+
+  .stc-modalName {
+    margin-top: 22px;
+  }
+
+  .stc-modalBody {
+    padding: 4px 18px 22px;
+    text-align: left;
   }
 }
