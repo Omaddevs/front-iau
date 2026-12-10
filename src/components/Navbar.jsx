@@ -205,8 +205,8 @@ export default function Navbar() {
         "INTERVIEWS": nl("interviews"),
         "ECO-ACTIVE STUDENTS": nl("ecoActiveStudents"),
         // Ruknlar faqat o'zbek tilida — tarjima qilinmaydi
-        "BIR IXTIRO TARIXI": "“Bir ixtiro tarixi”",
-        "ILM BILAN ERISHILGAN YUTUQ": "“Ilm bilan erishilgan yutuq”",
+        "BIR IXTIRO TARIXI": "“Bir Ixtiro Tarixi”",
+        "ILM BILAN ERISHILGAN YUTUQ": "“Ilm Bilan Erishilgan Yutuq”",
         "IAU SCIENTIFIC COUNCIL": nl("scientificCouncil"),
         "RESEARCH PROJECTS": nl("researchProjects"),
         "RESEARCH PUBLICATION": nl("researchPublication"),
