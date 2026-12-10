@@ -139,25 +139,6 @@
   border-radius: 6px;
   box-shadow: 0 24px 60px rgba(11, 18, 32, 0.28);
   overflow: hidden;
-  isolation: isolate;
-}
-
-/* faint concentric-ring watermark, bottom right */
-.stc-modal::after {
-  content: "";
-  position: absolute;
-  right: -120px;
-  bottom: -120px;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle at center,
-    transparent 0 22px,
-    rgba(37, 88, 145, 0.045) 22px 24px
-  );
-  pointer-events: none;
-  z-index: -1;
 }
 
 .stc-modalHead {
@@ -232,6 +213,11 @@
 .stc-modalBody li { margin-bottom: 6px; }
 .stc-modalBody li::marker { color: #255891; }
 .stc-modalBody strong { color: #2b2f36; font-weight: 700; }
+/* a line that is only **bold text** acts as a section heading */
+.stc-modalBody p > strong:only-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .stc-modalBody h2, .stc-modalBody h3, .stc-modalBody h4 {
   margin: 18px 0 10px;
   color: #2b2f36;
