@@ -1096,7 +1096,7 @@ export const translations = {
       headOfDepartment: "Head of Department",
       headOfDeptResearch: "Head of Department of Master's and Scientific Research",
       sendEmail: "Send Email",
-      staffDuties: "Duties",
+      staffDuties: "Responsibilities",
       staffBio: "Biography",
       staffInfoEmpty: "Information will be added soon.",
       close: "Close",
