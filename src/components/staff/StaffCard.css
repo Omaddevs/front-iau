@@ -105,7 +105,7 @@
   border: 0;
   border-radius: 6px;
   padding: 9px 16px;
-  background: #0b3a8f;
+  background: #255891;
   color: #fff;
   font: inherit;
   font-size: 14px;
@@ -116,7 +116,7 @@
 }
 
 .stc-btn:hover {
-  background: #082c6e;
+  background: #1d4774;
   transform: translateY(-1px);
 }
 
