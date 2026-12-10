@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IoMailOutline, IoCallOutline, IoClose } from "react-icons/io5";
 import Markdown from "../Markdown";
@@ -7,7 +7,8 @@ import "./StaffCard.css";
 
 const FALLBACK = "https://placehold.co/260x300/e2e8f0/94a3b8?text=IAU";
 const FALLBACK_EMAIL = "info@iau.uz";
-const FALLBACK_PHONE = "+998555170071";
+const MAIN_PHONE = "+998555170071";
+const MAIN_PHONE_LABEL = "+998 (55) 517 00 71";
 
 // Admins type one fact per line (e.g. "2002-2006 – ..."): show each line as
 // its own paragraph, but keep "- item" / "1. item" lines together as lists.
@@ -72,7 +73,24 @@ export default function StaffCard({ member }) {
   const [open, setOpen] = useState(null); // "duties" | "bio" | null
   const src = member.photo_src || member.photoUrl || FALLBACK;
   const email = member.email && member.email !== "#" ? member.email : FALLBACK_EMAIL;
-  const phone = (member.phone || "").replace(/[^\d+]/g, "") || FALLBACK_PHONE;
+  // The "phone" field holds the staff member's internal extension (e.g. "015").
+  const ext = (member.phone || "").trim();
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  const phoneRef = useRef(null);
+
+  useEffect(() => {
+    if (!phoneOpen) return undefined;
+    const onDown = (e) => { if (!phoneRef.current?.contains(e.target)) setPhoneOpen(false); };
+    const onKey = (e) => { if (e.key === "Escape") setPhoneOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [phoneOpen]);
 
   const tabs = {
     duties: { title: t("x.staffDuties"), text: member.duties },
@@ -109,9 +127,29 @@ export default function StaffCard({ member }) {
           <a className="stc-contact" href={`mailto:${email}`} title={email} aria-label={`Email ${member.name}: ${email}`}>
             <IoMailOutline />
           </a>
-          <a className="stc-contact" href={`tel:${phone}`} title={member.phone || phone} aria-label={`Call ${member.name}: ${member.phone || phone}`}>
-            <IoCallOutline />
-          </a>
+          <div className="stc-phoneWrap" ref={phoneRef}>
+            <button
+              type="button"
+              className="stc-contact"
+              onClick={() => setPhoneOpen((v) => !v)}
+              aria-expanded={phoneOpen}
+              aria-label={`${member.name}: ${MAIN_PHONE_LABEL}`}
+            >
+              <IoCallOutline />
+            </button>
+            {phoneOpen && (
+              <div className="stc-phonePop" role="dialog">
+                <a className="stc-phoneMain" href={`tel:${MAIN_PHONE}${ext ? `,${ext}` : ""}`}>
+                  {MAIN_PHONE_LABEL}
+                </a>
+                {ext && (
+                  <div className="stc-phoneExt">
+                    {t("x.staffExt")}: <b>{ext}</b>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

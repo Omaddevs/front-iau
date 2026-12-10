@@ -78,6 +78,71 @@
   transition: background 0.2s ease;
 }
 
+button.stc-contact {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.stc-phoneWrap {
+  position: relative;
+}
+
+.stc-phonePop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  z-index: 20;
+  min-width: max-content;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid rgba(11, 18, 32, 0.1);
+  box-shadow: 0 12px 28px rgba(11, 18, 32, 0.16);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: stc-popIn 0.15s ease;
+}
+
+/* little arrow pointing at the phone button */
+.stc-phonePop::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-right: 1px solid rgba(11, 18, 32, 0.1);
+  border-bottom: 1px solid rgba(11, 18, 32, 0.1);
+  transform: translate(-50%, -5px) rotate(45deg);
+}
+
+.stc-phoneMain {
+  display: block;
+  color: #255891;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stc-phoneMain:hover { text-decoration: underline; }
+
+.stc-phoneExt {
+  margin-top: 2px;
+  color: #4a4f57;
+  white-space: nowrap;
+}
+
+.stc-phoneExt b { color: #2b2f36; }
+
+@keyframes stc-popIn {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
 .stc-contact:hover {
   background: #1d4774;
 }
