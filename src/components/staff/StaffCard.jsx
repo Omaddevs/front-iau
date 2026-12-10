@@ -127,28 +127,30 @@ export default function StaffCard({ member }) {
           <a className="stc-contact" href={`mailto:${email}`} title={email} aria-label={`Email ${member.name}: ${email}`}>
             <IoMailOutline />
           </a>
-          <div className="stc-phoneWrap" ref={phoneRef}>
+          <div className={`stc-phoneWrap${phoneOpen ? " is-open" : ""}`} ref={phoneRef}>
+            <div className="stc-phonePill" aria-hidden={!phoneOpen}>
+              <a
+                className="stc-phoneMain"
+                href={`tel:${MAIN_PHONE}${ext ? `,${ext}` : ""}`}
+                tabIndex={phoneOpen ? 0 : -1}
+              >
+                {MAIN_PHONE_LABEL}
+              </a>
+              {ext && (
+                <span className="stc-phoneExt">
+                  {t("x.staffExt")}: <b>{ext}</b>
+                </span>
+              )}
+            </div>
             <button
               type="button"
-              className="stc-contact"
+              className="stc-contact stc-phoneBtn"
               onClick={() => setPhoneOpen((v) => !v)}
               aria-expanded={phoneOpen}
               aria-label={`${member.name}: ${MAIN_PHONE_LABEL}`}
             >
               <IoCallOutline />
             </button>
-            {phoneOpen && (
-              <div className="stc-phonePop" role="dialog">
-                <a className="stc-phoneMain" href={`tel:${MAIN_PHONE}${ext ? `,${ext}` : ""}`}>
-                  {MAIN_PHONE_LABEL}
-                </a>
-                {ext && (
-                  <div className="stc-phoneExt">
-                    {t("x.staffExt")}: <b>{ext}</b>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
       </div>
