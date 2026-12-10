@@ -58,39 +58,33 @@
   font-weight: 600;
 }
 
-.stc-email-float {
-  position: absolute;
-  bottom: 14px;
-  right: 0;
-  transform: translate(50%, 0);
-  z-index: 10;
+.stc-contacts {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.stc-contact {
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
   border-radius: 50%;
-  background: white;
-  box-shadow: inset 0 0 0 4px white, 0 0 0 1px rgba(11, 18, 32, 0.1), 0 0 0 6px rgba(37, 99, 235, 0.15);
+  background: #255891;
+  color: #fff;
+  font-size: 19px;
   text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease;
 }
 
-.stc-email-float:hover {
-  transform: translate(50%, 0) scale(1.05);
-  box-shadow: inset 0 0 0 4px white, 0 0 0 1px rgba(11, 18, 32, 0.15), 0 0 0 6px rgba(37, 99, 235, 0.3);
+.stc-contact:hover {
+  background: #1d4774;
 }
 
-.stc-email-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #2563eb;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
+.stc-contact:focus-visible {
+  outline: 3px solid rgba(37, 88, 145, 0.35);
+  outline-offset: 2px;
 }
 
 .stc-actions {
@@ -218,11 +212,6 @@
 
   .stc-photoWrap {
     padding: 14px 14px 0;
-  }
-
-  .stc-email-float {
-    right: 14px; /* match the new right padding */
-    bottom: 0;
   }
 
   .stc-photo {

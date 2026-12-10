@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { IoMailOutline, IoClose } from "react-icons/io5";
+import { IoMailOutline, IoCallOutline, IoClose } from "react-icons/io5";
 import Markdown from "../Markdown";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./StaffCard.css";
 
 const FALLBACK = "https://placehold.co/260x300/e2e8f0/94a3b8?text=IAU";
+const FALLBACK_EMAIL = "info@iau.uz";
+const FALLBACK_PHONE = "+998555170071";
 
 function StaffInfoModal({ member, title, text, emptyText, closeLabel, onClose }) {
   useEffect(() => {
@@ -51,6 +53,8 @@ export default function StaffCard({ member }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(null); // "duties" | "bio" | null
   const src = member.photo_src || member.photoUrl || FALLBACK;
+  const email = member.email && member.email !== "#" ? member.email : FALLBACK_EMAIL;
+  const phone = (member.phone || "").replace(/[^\d+]/g, "") || FALLBACK_PHONE;
 
   const tabs = {
     duties: { title: t("x.staffDuties"), text: member.duties },
@@ -67,16 +71,6 @@ export default function StaffCard({ member }) {
           loading="lazy"
           onError={(e) => { e.target.src = FALLBACK; }}
         />
-
-        <a
-          className="stc-email-float"
-          href={member.email && member.email !== "#" ? `mailto:${member.email}` : "mailto:info@iau.uz"}
-          aria-label={"Email " + member.name}
-        >
-          <div className="stc-email-circle">
-             <IoMailOutline />
-          </div>
-        </a>
       </div>
 
       <div className="stc-body">
@@ -91,6 +85,15 @@ export default function StaffCard({ member }) {
           <button type="button" className="stc-btn" onClick={() => setOpen("bio")}>
             {tabs.bio.title}
           </button>
+        </div>
+
+        <div className="stc-contacts">
+          <a className="stc-contact" href={`mailto:${email}`} title={email} aria-label={`Email ${member.name}: ${email}`}>
+            <IoMailOutline />
+          </a>
+          <a className="stc-contact" href={`tel:${phone}`} title={member.phone || phone} aria-label={`Call ${member.name}: ${member.phone || phone}`}>
+            <IoCallOutline />
+          </a>
         </div>
       </div>
 
