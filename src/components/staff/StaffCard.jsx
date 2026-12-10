@@ -1,10 +1,62 @@
-import { IoMailOutline } from "react-icons/io5";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { IoMailOutline, IoClose } from "react-icons/io5";
+import Markdown from "../Markdown";
+import { useLanguage } from "../../i18n/LanguageContext";
 import "./StaffCard.css";
 
 const FALLBACK = "https://placehold.co/260x300/e2e8f0/94a3b8?text=IAU";
 
+function StaffInfoModal({ member, title, text, emptyText, closeLabel, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div className="stc-modalOverlay" onClick={onClose}>
+      <div
+        className="stc-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} — ${member.name}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="stc-modalClose" onClick={onClose} aria-label={closeLabel}>
+          <IoClose />
+        </button>
+        <div className="stc-modalHead">
+          <div className="stc-modalKicker">{title}</div>
+          <h3 className="stc-modalName">{member.name}</h3>
+          {member.position && <div className="stc-modalPos">{member.position}</div>}
+        </div>
+        <div className="stc-modalBody">
+          {text?.trim()
+            ? <Markdown text={text} />
+            : <p className="stc-modalEmpty">{emptyText}</p>}
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export default function StaffCard({ member }) {
+  const { t } = useLanguage();
+  const [open, setOpen] = useState(null); // "duties" | "bio" | null
   const src = member.photo_src || member.photoUrl || FALLBACK;
+
+  const tabs = {
+    duties: { title: t("x.staffDuties"), text: member.duties },
+    bio: { title: t("x.staffBio"), text: member.bio },
+  };
+
   return (
     <article className="stc-card">
       <div className="stc-photoWrap">
@@ -15,9 +67,9 @@ export default function StaffCard({ member }) {
           loading="lazy"
           onError={(e) => { e.target.src = FALLBACK; }}
         />
-        
-        <a 
-          className="stc-email-float" 
+
+        <a
+          className="stc-email-float"
           href={member.email && member.email !== "#" ? `mailto:${member.email}` : "mailto:info@iau.uz"}
           aria-label={"Email " + member.name}
         >
@@ -31,7 +83,27 @@ export default function StaffCard({ member }) {
         <h3 className="stc-name">{member.name}</h3>
         <div className="stc-line" />
         <p className="stc-position">{member.position}</p>
+
+        <div className="stc-actions">
+          <button type="button" className="stc-btn" onClick={() => setOpen("duties")}>
+            {tabs.duties.title}
+          </button>
+          <button type="button" className="stc-btn" onClick={() => setOpen("bio")}>
+            {tabs.bio.title}
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <StaffInfoModal
+          member={member}
+          title={tabs[open].title}
+          text={tabs[open].text}
+          emptyText={t("x.staffInfoEmpty")}
+          closeLabel={t("x.close")}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </article>
   );
 }
