@@ -39,10 +39,10 @@ export const translations = {
       interviews: "Interviews",
       ecoActiveStudents: "Eco-active students",
       // Research dropdown
-      scientificCouncil: "IAU scientific council",
-      researchProjects: "Research projects",
-      researchPublication: "Research publication",
-      gucae: "German-Uzbek chain on Central Asian agricultural economics (GUCAE)",
+      scientificCouncil: "IAU Scientific Council",
+      researchProjects: "Research Projects",
+      researchPublication: "Research Publication",
+      gucae: "German-Uzbek Chain On Central Asian Agricultural Economics (GUCAE)",
       // International Department dropdown
       internationalCooperationDepartment: "International Cooperation Department",
       careerServicesCenter: "Career services center",
