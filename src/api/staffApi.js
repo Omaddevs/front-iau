@@ -12,7 +12,12 @@ function proxyUrl(url) {
 }
 
 function proxyMember(m) {
-  return { ...m, photo_src: proxyUrl(m.photo_src) };
+  return {
+    ...m,
+    photo_src: proxyUrl(m.photo_src),
+    photo_thumb: proxyUrl(m.photo_thumb),
+    photo_card: proxyUrl(m.photo_card),
+  };
 }
 
 /** GET /api/staff/departments/ — list all departments */

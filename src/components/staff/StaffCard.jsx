@@ -71,7 +71,10 @@ function StaffInfoModal({ member, title, text, emptyText, closeLabel, onClose })
 export default function StaffCard({ member }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(null); // "duties" | "bio" | null
-  const src = member.photo_src || member.photoUrl || FALLBACK;
+  // Resized WebP copy first, then the original, then a placeholder.
+  const sources = [member.photo_card, member.photo_src || member.photoUrl, FALLBACK].filter(Boolean);
+  const [srcIndex, setSrcIndex] = useState(0);
+  const src = sources[Math.min(srcIndex, sources.length - 1)];
   const email = member.email && member.email !== "#" ? member.email : FALLBACK_EMAIL;
   // The "phone" field holds the staff member's internal extension (e.g. "015").
   const ext = (member.phone || "").trim();
@@ -104,8 +107,11 @@ export default function StaffCard({ member }) {
           src={src}
           alt={member.name}
           className="stc-photo"
+          width="210"
+          height="300"
           loading="lazy"
-          onError={(e) => { e.target.src = FALLBACK; }}
+          decoding="async"
+          onError={() => setSrcIndex((i) => (i < sources.length - 1 ? i + 1 : i))}
         />
       </div>
 

@@ -12,13 +12,23 @@ function initials(name = "") {
 }
 
 function Avatar({ member, index }) {
-  const [failed, setFailed] = useState(false);
-  const src = member.photo_src || member.photoUrl;
+  // Small WebP copy first; if it is missing, try the original once.
+  const sources = [member.photo_thumb, member.photo_src || member.photoUrl].filter(Boolean);
+  const [attempt, setAttempt] = useState(0);
+  const src = sources[attempt];
 
   return (
     <span className="sdc-avatar" style={{ zIndex: PREVIEW_SIZE - index }} title={member.name}>
-      {src && !failed ? (
-        <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          width="56"
+          height="56"
+          loading="lazy"
+          decoding="async"
+          onError={() => setAttempt((n) => n + 1)}
+        />
       ) : (
         <span className="sdc-avatar__initials">{initials(member.name)}</span>
       )}
