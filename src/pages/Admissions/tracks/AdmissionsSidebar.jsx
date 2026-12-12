@@ -11,9 +11,6 @@ export default function AdmissionsSidebar({ trackParam }) {
         <h3>{t("admissionsExtra.sidebarTitle")}</h3>
         <ul className="sidebar-links">
           <li>
-            <Link to="/admissions/foundation">{t("admissions.pages.foundation")}</Link>
-          </li>
-          <li>
             <span className="sidebar-section-label">{t("admissions.pages.undergraduate")}</span>
             <ul className="sidebar-sub-links">
               {UNDERGRADUATE_TRACKS.map((track) => (

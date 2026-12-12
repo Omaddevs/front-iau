@@ -21,7 +21,8 @@ export default function BusinessManagementModules() {
                     <div className="admissions-hero-content">
                          <AdmissionsBreadcrumbs
                               items={[
-                                   { label: t("admissions.pages.foundation"), to: "/admissions/foundation" },
+                                   { label: t("admissions.pages.undergraduate"), to: "/admissions/undergraduate/english" },
+                                   { label: t("undergradTrack.english.foundBadge"), to: "/admissions/undergraduate/english#foundation" },
                                    { label: t("admissionsExtra.breadBusiness"), current: true },
                               ]}
                          />
@@ -152,9 +153,6 @@ export default function BusinessManagementModules() {
                          <div className="sidebar-box">
                               <h3>{t("admissionsExtra.sidebarTitle")}</h3>
                               <ul className="sidebar-links">
-                                   <li>
-                                        <Link to="/admissions/foundation">{t("admissions.pages.foundation")}</Link>
-                                   </li>
                                    <li>
                                         <Link to="/admissions/undergraduate">{t("admissions.pages.undergraduate")}</Link>
                                    </li>

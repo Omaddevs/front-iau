@@ -49,7 +49,7 @@ export default function AcademicsProgram() {
 
   // Study pathway, in the order students progress through it
   const programCards = [
-    { title: t("academics.foundation"), icon: <IoRibbonOutline />, link: "/admissions/foundation" },
+    { title: t("academics.foundation"), icon: <IoRibbonOutline />, link: "/admissions/undergraduate/english#foundation" },
     { title: t("academics.undergraduate"), icon: <IoFlaskOutline />, link: "/admissions/undergraduate/english" },
     { title: t("academics.postgraduate"), icon: <IoBookOutline />, link: "/admissions/postgraduate" },
   ];

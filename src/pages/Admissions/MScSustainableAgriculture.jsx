@@ -162,9 +162,6 @@ export default function MScSustainableAgriculture() {
                               <h3>{t("admissionsExtra.sidebarTitle")}</h3>
                               <ul className="sidebar-links">
                                    <li>
-                                        <Link to="/admissions/foundation">{t("admissions.pages.foundation")}</Link>
-                                   </li>
-                                   <li>
                                         <Link to="/admissions/undergraduate">{t("admissions.pages.undergraduate")}</Link>
                                    </li>
                                    <li>

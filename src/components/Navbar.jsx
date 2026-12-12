@@ -98,7 +98,6 @@ export default function Navbar() {
     const dropdowns = useMemo(
         () => ({
             about: [
-                "FOUNDATION",
                 "UNDERGRADUATE",
                 "POSTGRADUATE",
                 "PhD AND DSc PROGRAMMES",

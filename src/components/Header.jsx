@@ -64,7 +64,7 @@ export default function Header() {
       sub: t("header.cards.foundation.sub"),
       icon: <IoBookOutline />,
       tone: "blue",
-      link: "/admissions/foundation",
+      link: "/admissions/undergraduate/english#foundation",
     },
     {
       title: t("header.cards.undergraduate.title"),
