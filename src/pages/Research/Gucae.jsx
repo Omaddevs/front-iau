@@ -32,7 +32,7 @@ export default function Gucae() {
         { name: "Dr. Lena Kuhn", title: "Senior Researcher", img: img2, email: "kuhn@iamo.de" },
         { name: "Dr. Abdulla Primov", title: "Deputy Head of the Chair", img: img4, email: "primov@iamo.de" },
         { name: "Dr. Bekhzod Egamberdiev", title: "Senior Researcher", img: img5, email: "egamberdiev@iamo.de" },
-        { name: "Mukhayyo Djuraeva", title: "Senior Researcher", img: img3, email: "djuraeva@iamo.de" },
+        { name: "Dr. Mukhayyo Djuraeva", title: "Senior Researcher", img: img3, email: "djuraeva@iamo.de" },
         { name: "Dr. Shovkat Khodjaev", title: "Senior Researcher", img: img12, email: "khodjaev@iamo.de" },
         { name: "Elyor Urozaliev", title: "PhD student", img: img13, email: "eurozaliev@sbtsue.uz" },
     ];
