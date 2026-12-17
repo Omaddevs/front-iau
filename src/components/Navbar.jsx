@@ -205,7 +205,7 @@ export default function Navbar() {
         "ECO-ACTIVE STUDENTS": nl("ecoActiveStudents"),
         // Ruknlar faqat o'zbek tilida — tarjima qilinmaydi
         "BIR IXTIRO TARIXI": "“Bir Ixtiro Tarixi”",
-        "ILM BILAN ERISHILGAN YUTUQ": "“Ilm Bilan Erishilgan Yutuq”",
+        "ILM BILAN ERISHILGAN YUTUQ": "“Ilm bilan Erishilgan Yutuq”",
         "IAU SCIENTIFIC COUNCIL": nl("scientificCouncil"),
         "RESEARCH PROJECTS": nl("researchProjects"),
         "RESEARCH PUBLICATION": nl("researchPublication"),
