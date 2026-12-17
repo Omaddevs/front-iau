@@ -53,7 +53,7 @@ export default function AboutUs() {
 
                          <div className="about-stat-card stat-teal">
                               <FaGraduationCap className="stat-icon-top" />
-                              <h3>900+</h3>
+                              <h3>800+</h3>
                               <p>{t("about.students")}</p>
                               <FaGraduationCap className="stat-icon-bg" />
                          </div>
@@ -74,7 +74,7 @@ export default function AboutUs() {
 
                          <div className="about-stat-card stat-indigo">
                               <FaBookOpen className="stat-icon-top" />
-                              <h3>13</h3>
+                              <h3>8</h3>
                               <p>{t("about.programs")}</p>
                               <FaBookOpen className="stat-icon-bg" />
                          </div>

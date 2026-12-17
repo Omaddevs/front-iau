@@ -18,7 +18,7 @@ import campusImg from "../../images/campus-hero.webp";
 
 const ease = [0.22, 1, 0.36, 1];
 
-/* "900+" → counts 0 → 900 once the tile scrolls into view, keeps the "+" */
+/* "800+" → counts 0 → 800 once the tile scrolls into view, keeps the "+" */
 function CountUp({ value }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
@@ -54,10 +54,10 @@ export default function AcademicsProgram() {
   ];
 
   const statTiles = [
-    { value: "900+", label: t("academics.students"), icon: <IoSchoolOutline /> },
+    { value: "800+", label: t("academics.students"), icon: <IoSchoolOutline /> },
     { value: "100+", label: t("academics.staff"), icon: <IoPeopleOutline /> },
     { value: "2", label: t("academics.faculties"), icon: <IoBusinessOutline /> },
-    { value: "13", label: t("academics.programmes"), icon: <IoLibraryOutline /> },
+    { value: "8", label: t("academics.programmes"), icon: <IoLibraryOutline /> },
   ];
 
   const group = {
