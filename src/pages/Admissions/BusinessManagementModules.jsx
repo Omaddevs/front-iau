@@ -22,7 +22,6 @@ export default function BusinessManagementModules() {
                          <AdmissionsBreadcrumbs
                               items={[
                                    { label: t("admissions.pages.undergraduate"), to: "/admissions/undergraduate/english" },
-                                   { label: t("undergradTrack.english.foundBadge"), to: "/admissions/undergraduate/english#foundation" },
                                    { label: t("admissionsExtra.breadBusiness"), current: true },
                               ]}
                          />

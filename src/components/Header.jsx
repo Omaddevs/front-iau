@@ -6,7 +6,6 @@ import {
   IoSchoolOutline,
   IoRibbonOutline,
   IoFlaskOutline,
-  IoBookOutline,
 } from "react-icons/io5";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -59,13 +58,6 @@ export default function Header() {
   const { t } = useLanguage();
 
   const cards = [
-    {
-      title: t("header.cards.foundation.title"),
-      sub: t("header.cards.foundation.sub"),
-      icon: <IoBookOutline />,
-      tone: "blue",
-      link: "/admissions/undergraduate/english#foundation",
-    },
     {
       title: t("header.cards.undergraduate.title"),
       sub: t("header.cards.undergraduate.sub"),
@@ -162,7 +154,7 @@ export default function Header() {
               allowTouchMove={false}
               className="hero-swiper"
             >
-              {[...cards, ...cards].map((c, i) => (
+              {[...cards, ...cards, ...cards, ...cards].map((c, i) => (
                 <SwiperSlide key={i}>
                   <button
                     className={`hero-card ${c.tone}`}

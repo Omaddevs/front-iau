@@ -269,11 +269,7 @@
 }
 
 .ug-apply-btn--uzbek {
-  background-color: #1a7a5c;
-}
-
-.ug-apply-btn--uzbek:hover {
-  background-color: #156b50;
+  color: #1a7a5c;
 }
 
 /* ── English: chips + bento grid ──────────────────────────── */
@@ -997,30 +993,78 @@
 }
 
 .ug-apply-btn--russian {
-  background-color: #3d4f7c;
+  color: #3d4f7c;
 }
 
-.ug-apply-btn--russian:hover {
-  background-color: #334268;
+/* ── CTA banner (all tracks) ─────────────────────────────── */
+.ug-cta {
+  padding: 36px 44px;
+  gap: 28px;
+  flex-wrap: nowrap;
 }
 
-/* ── CTA variants ─────────────────────────────────────────── */
-.ug-cta p {
-  font-size: 14px;
-  color: #718096;
-  margin: 0 0 16px;
+.ug-cta::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 40px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.ug-cta-text {
+  position: relative;
+  min-width: 0;
+}
+
+.ug-cta-text h3 {
+  font-size: 24px;
+  max-width: none;
+}
+
+.ug-cta-text p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 8px 0 0;
+}
+
+.ug-cta .apply-btn {
+  z-index: 1;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.ug-cta .apply-btn:hover {
+  background: #f1f7f5;
 }
 
 .ug-cta--uzbek {
-  border-left: 4px solid #1a7a5c;
-}
-
-.ug-cta--english {
-  border-top: 3px solid #2b6cb0;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(30, 184, 148, 0.5) 0%, rgba(30, 184, 148, 0) 55%),
+    radial-gradient(circle at 0% 100%, rgba(26, 122, 92, 0.55) 0%, rgba(26, 122, 92, 0) 60%),
+    #0f3b33;
 }
 
 .ug-cta--russian {
-  border-left: 4px solid #3d4f7c;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(120, 140, 200, 0.45) 0%, rgba(120, 140, 200, 0) 55%),
+    radial-gradient(circle at 0% 100%, rgba(61, 79, 124, 0.6) 0%, rgba(61, 79, 124, 0) 60%),
+    #1e2740;
+}
+
+@media (max-width: 768px) {
+  .ug-cta {
+    flex-wrap: wrap;
+    padding: 26px 22px;
+  }
+
+  .ug-cta-text h3 {
+    font-size: 20px;
+  }
 }
 
 /* ── Responsive ───────────────────────────────────────────── */

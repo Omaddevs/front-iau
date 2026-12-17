@@ -91,8 +91,8 @@ function AppRoutes() {
       <Route path="/admissions/offer-holder-guide" element={<AdmissionsHubPage pageId="offer-holder-guide" />} />
       <Route path="/admissions/tuition-fees" element={<AdmissionsHubPage pageId="tuition-fees" />} />
       <Route path="/admissions/open-days" element={<AdmissionsHubPage pageId="open-days" />} />
-      <Route path="/admissions/pre-foundation" element={<Navigate to="/admissions/undergraduate/english#foundation" replace />} />
-      <Route path="/admissions/foundation" element={<Navigate to="/admissions/undergraduate/english#foundation" replace />} />
+      <Route path="/admissions/pre-foundation" element={<Navigate to="/admissions/undergraduate/english" replace />} />
+      <Route path="/admissions/foundation" element={<Navigate to="/admissions/undergraduate/english" replace />} />
       <Route path="/admissions/undergraduate" element={<Navigate to="/admissions/undergraduate/english" replace />} />
       <Route path="/admissions/undergraduate/:track" element={<UndergraduateTrack />} />
       <Route path="/admissions/postgraduate" element={<Postgraduate />} />

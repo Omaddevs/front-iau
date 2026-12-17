@@ -186,7 +186,6 @@ export default function Navbar() {
     // ── nav dropdown label lookup (key → translated string) ──
     const nl = (key) => t(`nav.${key}`);
     const navLabels = {
-        "FOUNDATION": nl("foundation"),
         "UNDERGRADUATE": nl("undergraduate"),
         "POSTGRADUATE": nl("postgraduate"),
         "PhD AND DSc PROGRAMMES": nl("phdDsc"),
@@ -453,21 +452,6 @@ export default function Navbar() {
 
                                 <div className="navx-ddMenu">
                                     {dropdowns.about.map((x) => {
-                                        if (x === "FOUNDATION") {
-                                            return (
-                                                <button
-                                                    key={nL(x)}
-                                                    type="button"
-                                                    className="navx-ddAction"
-                                                    onClick={() => {
-                                                        closeAll();
-                                                        navigate("/admissions/foundation");
-                                                    }}
-                                                >
-                                                    {nL(x)}
-                                                </button>
-                                            );
-                                        }
                                         if (x === "UNDERGRADUATE") {
                                             return (
                                                 <div key={nL(x)} className={`navx-ddSubMenuContainer ${openSubDD === "UNDERGRADUATE" ? "open" : ""}`}>
@@ -993,21 +977,6 @@ export default function Navbar() {
                             </summary>
                             <div className="navx-mDD">
                                 {dropdowns.about.map((x) => {
-                                    if (x === "FOUNDATION") {
-                                        return (
-                                            <button
-                                                key={nL(x)}
-                                                type="button"
-                                                className="navx-mDDbtn"
-                                                onClick={() => {
-                                                    setMobileOpen(false);
-                                                    navigate("/admissions/foundation");
-                                                }}
-                                            >
-                                                {nL(x)}
-                                            </button>
-                                        );
-                                    }
                                     if (x === "UNDERGRADUATE") {
                                         return (
                                             <details key={nL(x)} className="navx-mNested">

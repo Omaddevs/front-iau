@@ -72,8 +72,10 @@ export default function RussianTrackContent() {
       </div>
 
       <div className="applications-box ug-cta ug-cta--russian">
-        <h3>{copy("ctaTitle")}</h3>
-        <p>{t("undergradTrack.applyHint")}</p>
+        <div className="ug-cta-text">
+          <h3>{copy("ctaTitle")}</h3>
+          <p>{t("undergradTrack.applyHint")}</p>
+        </div>
         <button
           className="apply-btn ug-apply-btn--russian"
           type="button"

@@ -83,8 +83,10 @@ export default function UzbekTrackContent() {
       />
 
       <div className="applications-box ug-cta ug-cta--uzbek">
-        <h3>{copy("ctaTitle")}</h3>
-        <p>{t("undergradTrack.applyHint")}</p>
+        <div className="ug-cta-text">
+          <h3>{copy("ctaTitle")}</h3>
+          <p>{t("undergradTrack.applyHint")}</p>
+        </div>
         <button
           className="apply-btn ug-apply-btn--uzbek"
           type="button"

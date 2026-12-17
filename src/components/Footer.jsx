@@ -166,9 +166,6 @@ export default function Footer() {
             <h4 className="footx-h4">{t("footer.academics")}</h4>
             <ul className="footx-links">
               <li>
-                <Link to="/admissions/undergraduate/english#foundation">{t("footer.links.foundation")}</Link>
-              </li>
-              <li>
                 <Link to="/admissions/undergraduate">{t("footer.links.undergraduate")}</Link>
               </li>
               <li>
