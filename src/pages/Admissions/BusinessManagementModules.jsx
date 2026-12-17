@@ -83,17 +83,6 @@ export default function BusinessManagementModules() {
                                    <div className="content-pane fade-in">
                                         <h2>{t("admissionsExtra.tabModules")}</h2>
                                         <p>{t("adm.bizThroughout")}</p>
-                                        <h3>
-                                             Foundation Year
-                                        </h3>
-                                        <p>
-                                             U0001 – English for Academic Purposes I (EAPI)<br></br>
-                                             U0007 – Business Enterprise Skills<br></br>
-                                             U0002 – Digital Skills<br></br>
-                                             U0004 – Agri-food Business and Marketing<br></br>
-                                             U0003 – Sustainable Development<br></br>
-                                             U0006 – Agriculture and Farming<br></br>
-                                        </p>
                                    </div>
                               )}
 
