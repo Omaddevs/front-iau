@@ -51,6 +51,7 @@ export default function AcademicsProgram() {
   const programCards = [
     { title: t("academics.undergraduate"), icon: <IoFlaskOutline />, link: "/admissions/undergraduate/english" },
     { title: t("academics.postgraduate"), icon: <IoBookOutline />, link: "/admissions/postgraduate" },
+    { title: t("nav.phdDsc"), icon: <IoRibbonOutline />, link: "/admissions/phd" },
   ];
 
   const statTiles = [
